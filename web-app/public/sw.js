@@ -1,5 +1,5 @@
 /* 友记 · 生活助理 PWA shell */
-const BUILD = '2026-12-24-1835'
+const BUILD = '2026-12-26-1840'
 const CACHE = `youji-shell-${BUILD}`
 const INDEX_URL = `/index.html?build=${BUILD}`
 const SHELL = [

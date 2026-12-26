@@ -794,3 +794,80 @@ table.tt td.course-cell {
 .page.tt-page {
   padding-bottom: 86px;
 }
+
+/* 「上次同步 …」提示 */
+.tt-sync-note {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+/* 周次切换条：周六看下周、想翻上周都靠它 */
+.page.tt-page .tt-week-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--rule, #ddd6c8);
+  border-radius: 10px;
+  background: var(--paper-field, #fffdf8);
+}
+
+.page.tt-page .tt-week-arrow {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule, #ddd6c8);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink-2, #4a4640);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.page.tt-page .tt-week-arrow:disabled {
+  opacity: 0.35;
+}
+
+.page.tt-page .tt-week-now {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 96px;
+}
+
+.page.tt-page .tt-week-now b {
+  font-size: 14px;
+  color: var(--ink, #22201d);
+}
+
+.page.tt-page .tt-week-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f1ece1;
+  color: var(--ink-3, #6f6a62);
+}
+
+.page.tt-page .tt-week-tag.now {
+  background: rgba(240, 214, 122, 0.55);
+  color: #6b5314;
+}
+
+.page.tt-page .tt-week-back {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent, #a8552f);
+  font-size: 12px;
+  cursor: pointer;
+}

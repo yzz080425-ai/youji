@@ -526,11 +526,11 @@ export default function SettingsPage({ onBack, onLogout }: { onBack: () => void;
 
           <Section
             title="关于"
-            summary={isNative() ? '' : '界面版本 2026-12-24-1835'}
+            summary={isNative() ? '' : '界面版本 2026-12-26-1840'}
             open={!!openSec.about}
             onToggle={() => toggleSec('about')}
           >
-            {isNative() ? null : <p className="set-build">界面版本 2026-12-24-1835</p>}
+            {isNative() ? null : <p className="set-build">界面版本 2026-12-26-1840</p>}
             <p className="set-about-note">数据只存在这台机器上，重要的时候复制一份 data/app.db 就是备份。</p>
           </Section>
 

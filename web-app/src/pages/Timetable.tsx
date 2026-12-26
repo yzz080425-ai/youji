@@ -34,6 +34,8 @@ type QrPreview = {
   week1Monday: string
   periods: Record<string, PeriodTime>
   lessons: number
+  /** 学习通课表编号；有值才能一键重新同步 */
+  curriculumUuid?: string
 }
 
 /** 把二维码图片读成里面的文字（学习通课表分享链接） */
@@ -106,6 +108,17 @@ function weekOf(week1: string) {
   const now = new Date()
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
   return Math.floor((today.getTime() - start.getTime()) / 86400000 / 7) + 1
+}
+
+/** 学习通分享链接里的课表编号；取不到就返回空 */
+function uuidOfQrLink(link: string): string {
+  const m = String(link || '').match(/curriculumUuid=([0-9a-fA-F-]{36})/)
+  return m ? m[1] : ''
+}
+
+/** 用存下来的编号拼回分享链接，重新同步时用 */
+function qrLinkOfUuid(uuid: string): string {
+  return `https://kb.chaoxing.com/res/app/curriculum/schedule.html?appId=1000&curriculumUuid=${uuid}`
 }
 
 type WeekMode = 'all' | 'odd' | 'even' | 'custom'
@@ -218,6 +231,8 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
   const qrRef = useRef<HTMLInputElement>(null)
   const [scanning, setScanning] = useState(false)
   const [preview, setPreview] = useState<QrPreview | null>(null)
+  /** 正在看第几周；null = 跟随真实的本周 */
+  const [viewWeek, setViewWeek] = useState<number | null>(null)
   const [qrHelpOpen, setQrHelpOpen] = useState(false)
   const load = useCallback(() => {
     void getTimetable().then(raw => {
@@ -240,23 +255,35 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
     return () => window.clearTimeout(timer)
   }, [drawerOpen])
 
+  /* 周次计算要放在 grid 之前：网格需要按「正在看的这一周」过滤 */
+  const dirty = data !== null && JSON.stringify(data) !== snapshot
+  const thisWeek = data ? weekOf(data.week1Monday) : 0          // 今天真实在第几周
+  const totalWeeks = data?.totalWeeks || 20
+  const inTerm = thisWeek >= 1 && thisWeek <= totalWeeks
+  const week = clamp(viewWeek ?? (inTerm ? thisWeek : 1), 1, totalWeeks)   // 正在看第几周
+  const isThisWeek = inTerm && week === thisWeek
+  const weekText = data
+    ? (inTerm ? `第 ${week} 周 · 共 ${totalWeeks} 周` : `不在学期内 · 共 ${totalWeeks} 周`)
+    : '加载中…'
+
   const grid = useMemo(() => {
     const map = new Map<string, { index: number; first: number; span: number }>()
     if (!data) return map
+    /* 只画「这一周真的上」的课。
+     * 不加这个判断的话，调休周的课会被永久画上去 ——
+     * 比如国庆那周学校把周二的课挪到周六，之后每个周六都会冒出一门课。
+     * weeks 为空数组的（手加的课没设周次）当作每周都上，别误杀。 */
     data.courses.forEach((course, index) => {
+      const weeks = Array.isArray(course.weeks) ? course.weeks.map(Number) : []
+      if (weeks.length && !weeks.includes(week)) return
       const periods = [...course.periods].sort((a, b) => a - b)
       if (!periods.length) return
       const first = periods[0]
       periods.forEach(p => map.set(`${course.day}-${p}`, { index, first, span: periods.length }))
     })
     return map
-  }, [data])
+  }, [data, week])
 
-  const dirty = data !== null && JSON.stringify(data) !== snapshot
-  const week = data ? weekOf(data.week1Monday) : 0
-  const weekText = data
-    ? (week >= 1 && week <= data.totalWeeks ? `第 ${week} 周 · 共 ${data.totalWeeks} 周` : `不在学期内 · 共 ${data.totalWeeks} 周`)
-    : '加载中…'
   const formWeeks = data ? weeksFromForm(form, data.totalWeeks) : []
   const formLo = data ? clamp(Math.min(form.from, form.to), 1, data.totalWeeks) : 1
   const formHi = data ? clamp(Math.max(form.from, form.to), 1, data.totalWeeks) : 1
@@ -271,6 +298,40 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
   function pickQr() {
     if (scanning) return
     qrRef.current?.click()
+  }
+
+  /** 用存下来的课表编号重新拉一次（学校调休、调课之后用） */
+  async function syncTimetable() {
+    if (!data?.curriculumUuid || scanning) return
+    setScanning(true)
+    try {
+      const res = await importTimetableQr(qrLinkOfUuid(data.curriculumUuid))
+      const courses = (res.courses || []).filter(c => c && c.name && c.periods?.length)
+      if (!courses.length) {
+        toast.show('这张课表里还没有课程')
+        return
+      }
+      setPreview({
+        courses,
+        totalWeeks: clamp(Number(res.totalWeeks) || 20, 1, 30),
+        week1Monday: /^\d{4}-\d{2}-\d{2}$/.test(String(res.week1Monday || '')) ? String(res.week1Monday) : '',
+        periods: res.periods || {},
+        lessons: res.meta?.lessons || 0,
+        curriculumUuid: data.curriculumUuid,
+      })
+    } catch (err) {
+      toast.show(errText(err))
+    } finally {
+      setScanning(false)
+    }
+  }
+
+  /** 12-26 18:15 */
+  function fmtSync(iso: string): string {
+    const d = new Date(iso)
+    if (Number.isNaN(d.getTime())) return ''
+    const p = (n: number) => String(n).padStart(2, '0')
+    return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
   }
 
   async function onQrFile(e: ChangeEvent<HTMLInputElement>) {
@@ -301,6 +362,7 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
         week1Monday: /^\d{4}-\d{2}-\d{2}$/.test(String(res.week1Monday || '')) ? String(res.week1Monday) : '',
         periods: res.periods || {},
         lessons: res.meta?.lessons || 0,
+        curriculumUuid: uuidOfQrLink(link),
       })
       setQrHelpOpen(false)
     } catch (err) {
@@ -313,9 +375,24 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
   function applyPreview() {
     if (!data || !preview) return
     const keyOf = (c: Course) => `${c.day}|${[...c.periods].sort((a, b) => a - b).join(',')}|${c.name}`
-    const seen = new Set(data.courses.map(keyOf))
-    const added = preview.courses.filter(c => !seen.has(keyOf(c)))
-    const courses = [...data.courses, ...added]
+    const incoming = new Map(preview.courses.map(c => [keyOf(c), { ...c, src: 'qr' }]))
+    // 覆盖式合并：
+    //   同名同日次的 → 用学习通的版本替换（周次/地点会跟着更新）
+    //   学习通有、本地没有的 → 加进来
+    //   本地标记为 qr、但学习通已经删掉的 → 移除（比如退课、调课后原时间未取消）
+    //   本地手动加的（没有 src）→ 一律不动
+    const courses: Course[] = []
+    for (const c of data.courses) {
+      const hit = incoming.get(keyOf(c))
+      if (hit) {
+        courses.push(hit)
+        incoming.delete(keyOf(c))
+      } else if (c.src !== 'qr') {
+        courses.push(c)
+      }
+    }
+    const added = [...incoming.values()]
+    courses.push(...added)
     // 空课表（刚注册）以分享课表的周次和开学日为准
     const fresh = data.courses.length === 0
     const totalWeeks = clamp(Math.max(fresh ? preview.totalWeeks : data.totalWeeks, preview.totalWeeks), 1, 30)
@@ -325,6 +402,7 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
     for (const [idx, time] of Object.entries(preview.periods)) {
       if (time?.start && time?.end) periods[idx] = time
     }
+    const wasSync = Boolean(data.curriculumUuid)
     setData({
       ...data,
       courses,
@@ -332,11 +410,15 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
       periodCount,
       periods,
       week1Monday: fresh && preview.week1Monday ? preview.week1Monday : data.week1Monday,
+      curriculumUuid: preview.curriculumUuid || data.curriculumUuid,
+      syncedAt: preview.curriculumUuid ? new Date().toISOString() : data.syncedAt,
     })
     setPreview(null)
-    toast.show(added.length
-      ? `已导入 ${added.length} 门课，记得点保存`
-      : '这些课课表里都有了，没有新增')
+    if (wasSync) {
+      toast.show(added.length ? `课表已更新，新增 ${added.length} 门，记得保存` : '课表已是最新，记得保存')
+    } else {
+      toast.show(added.length ? `已导入 ${added.length} 门课，记得点保存` : '这些课课表里都有了，没有新增')
+    }
   }
 
   function openEdit(index: number) {
@@ -547,6 +629,17 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
           </div>
 
           <div className="tt-import-bar">
+            {data?.curriculumUuid ? (
+              <button
+                type="button"
+                className="tt-import-btn"
+                onClick={() => syncTimetable()}
+                disabled={scanning}
+                title={data.syncedAt ? `上次同步 ${fmtSync(data.syncedAt)}` : '还没同步过'}
+              >
+                {scanning ? '正在同步…' : '同步课表'}
+              </button>
+            ) : null}
             <button
               type="button"
               className="tt-import-btn"
@@ -563,6 +656,12 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
               onChange={onQrFile}
             />
           </div>
+          {data?.curriculumUuid ? (
+            <p className="tt-sync-note">
+              {data.syncedAt ? `上次同步 ${fmtSync(data.syncedAt)}` : '还没同步过'}
+              {' · '}学校调课、停课后点「同步课表」拉最新
+            </p>
+          ) : null}
 
           <Drawer
             open={qrHelpOpen}
@@ -636,6 +735,36 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
             <span>一周课表</span>
             <span className="tt-swipe">左右滑动查看完整一周 ↔</span>
           </div>
+
+          {/* 周次切换：周六看「下周」、想看「上周」都靠它 */}
+          <div className="tt-week-bar">
+            <button
+              type="button"
+              className="tt-week-arrow"
+              onClick={() => setViewWeek(Math.max(1, week - 1))}
+              disabled={week <= 1}
+              aria-label="上一周"
+            >‹</button>
+
+            <div className="tt-week-now">
+              <b>第 {week} 周</b>
+              <span className={`tt-week-tag${isThisWeek ? ' now' : ''}`}>
+                {isThisWeek ? '本周' : week < thisWeek ? '已过去' : week === thisWeek + 1 ? '下周' : '未来'}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              className="tt-week-arrow"
+              onClick={() => setViewWeek(Math.min(totalWeeks, week + 1))}
+              disabled={week >= totalWeeks}
+              aria-label="下一周"
+            >›</button>
+
+            {!isThisWeek && inTerm ? (
+              <button type="button" className="tt-week-back" onClick={() => setViewWeek(null)}>回到本周</button>
+            ) : null}
+          </div>
           <div className="tt-grid">
             {/* 提示放在表格上方：原来在表格下方，初始滚动位置正好落在固定导航底下 */}
           <p className="tt-scroll-hint">点格子加课 · 点课程修改</p>
@@ -646,7 +775,7 @@ export default function Timetable({ onBack }: { onBack: () => void }) {
                 <tr>
                   <th className="pd">节次</th>
                   {DAYS.map((day, i) => (
-                    <th key={day} className={i + 1 === TODAY ? 'today' : undefined}>周{day}</th>
+                    <th key={day} className={isThisWeek && i + 1 === TODAY ? 'today' : undefined}>周{day}</th>
                   ))}
                 </tr>
               </thead>

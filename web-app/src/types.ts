@@ -53,6 +53,8 @@ export type Course = {
   location: string
   teacher: string
   weeks: number[]
+  /** "qr" = 从学习通同步来的，重新同步时会被覆盖；手动加的没有这个字段 */
+  src?: string
 }
 
 export type Timetable = {
@@ -61,6 +63,10 @@ export type Timetable = {
   periodCount: number
   periods: Record<string, PeriodTime>
   courses: Course[]
+  /** 学习通课表的编号，用来一键重新同步 */
+  curriculumUuid?: string
+  /** 上次同步时间（ISO 字符串） */
+  syncedAt?: string
 }
 
 export type WeekDay = {
