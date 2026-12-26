@@ -1,0 +1,391 @@
+/* 总览右上角的小信封：信纸角露在外面，点信纸抽出全文，点信封收回 */
+
+.pe {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  z-index: 7;
+  width: 92px;
+  height: 62px;
+  transform: rotate(-5deg);
+  transform-origin: top right;
+  filter: drop-shadow(1px 2px 0 rgba(46, 40, 33, 0.12));
+}
+
+/* 信封后板：信纸塞在里面 */
+.pe::before {
+  content: '';
+  position: absolute;
+  inset: 24px 0 0;
+  border: 1.4px solid var(--ink);
+  border-radius: 4px 4px 7px 6px;
+  background: linear-gradient(180deg, #f0e5cd, #e6d9bd);
+}
+
+/* 信纸 */
+.pe-letter {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  top: 0;
+  height: 40px;
+  padding: 6px 7px;
+  border: 1.3px solid var(--ink);
+  border-radius: 4px 3px 5px 4px;
+  background: #fffdf6;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pe-letter-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+}
+
+.pe-kind {
+  color: var(--ink-2);
+  font-family: var(--font-hand);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.pe-weather {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+
+/* 关着：信纸完全缩进去 */
+.pe-closed .pe-letter {
+  transform: translateY(23px);
+  box-shadow: none;
+}
+
+/* 露出一个角 */
+.pe-peek .pe-letter {
+  transform: translateY(0px);
+  box-shadow: 1px 2px 4px rgba(46, 40, 33, 0.14);
+}
+
+/* 信封前袋（压住信纸下半截） */
+.pe-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38px;
+  border: 1.4px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 7px 6px;
+  background: linear-gradient(180deg, #f4ebd7, #e9ddc3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 信封的三角封口 */
+.pe-flap {
+  position: absolute;
+  top: 0;
+  left: -1.4px;
+  right: -1.4px;
+  height: 24px;
+  background: linear-gradient(180deg, #efe4cb, #e3d5b8);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  border-bottom: 1.4px solid var(--ink);
+}
+
+.pe-body:active {
+  filter: brightness(0.97);
+}
+
+/* 火漆印 */
+.pe-seal {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  display: grid;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff6f2;
+  font-size: 8px;
+  line-height: 1;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.pe-letter:active {
+  filter: brightness(0.985);
+}
+
+/* ---------------------------------------------------------------- 抽出后 */
+.pe-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 305;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(28, 34, 30, 0.35);
+  backdrop-filter: blur(6px);
+  animation: pe-fade 0.2s ease;
+}
+
+.pe-sheet {
+  width: 100%;
+  max-width: 380px;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 16px 16px 14px;
+  border: 1.4px solid var(--ink);
+  border-radius: 12px 9px 13px 10px / 10px 13px 9px 12px;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(96, 81, 62, 0.1) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  box-shadow: 0 18px 40px rgba(20, 24, 21, 0.28);
+  animation: pe-pop 0.26s cubic-bezier(0.22, 1.16, 0.36, 1);
+}
+
+.pe-sheet-hd {
+  display: block;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1.4px solid var(--ink);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.pe-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pe-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pe-tag {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--marker);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 11px;
+  font-weight: 700;
+  transform: rotate(-1.4deg);
+}
+
+.pe-tag.is-preview {
+  background: color-mix(in srgb, var(--accent) 16%, var(--paper-light));
+  color: var(--accent);
+}
+
+.pe-date {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+
+.pe-sec {
+  padding-top: 10px;
+  border-top: 1px dashed color-mix(in srgb, var(--paper-edge) 80%, transparent);
+}
+
+.pe-wline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+}
+
+.pe-wicon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.pe-wcity {
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+.pe-wtext {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pe-hl {
+  padding: 0 3px;
+  background: linear-gradient(100deg, transparent 0 2%, color-mix(in srgb, var(--marker) 80%, transparent) 4% 96%, transparent 98%);
+  background-size: 100% 62%;
+  background-position: 0 84%;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pe-hl-temp {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.pe-hl-time {
+  min-width: 40px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: center;
+}
+
+.pe-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--danger);
+  font-family: var(--font-hand);
+  font-size: 12.5px;
+  font-weight: 700;
+  transform: rotate(-1.2deg);
+}
+
+.pe-arrow {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 14px;
+  opacity: 0.7;
+}
+
+.pe-label {
+  display: inline-block;
+  min-width: 26px;
+  margin-right: 7px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink-2);
+  font-family: var(--font-hand);
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.pe-wear {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.pe-sec-hd {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.pe-sec-sub {
+  color: var(--ink-2);
+  font-size: 11.5px;
+}
+
+.pe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pe-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.pe-cname {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pe-cloc {
+  flex: 0 0 auto;
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+.pe-close {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1.3px dashed var(--paper-edge);
+  border-radius: 10px 8px 11px 9px / 9px 11px 8px 10px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.pe-close:active {
+  background: var(--paper-deep);
+}
+
+@keyframes pe-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pe-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pe-letter,
+  .pe-mask,
+  .pe-sheet {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* 窄屏再收一点，别撞到日期标题 */
+@media (max-width: 370px) {
+  .pe {
+    width: 88px;
+    height: 60px;
+  }
+
+  .pe-letter {
+    height: 52px;
+  }
+}
+/* 信纸抽出来时，背后的页面不接收任何点击（点遮罩那一下也别穿过去） */
+html.pe-open,
+html.pe-open body {
+  overflow: hidden;
+}
+
+html.pe-open #root {
+  pointer-events: none;
+}

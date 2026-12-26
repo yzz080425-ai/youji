@@ -1,0 +1,8 @@
+{
+  "base_url": "https://api.deepseek.com/v1",
+  "api_key": "把这里换成你自己的 key",
+  "model": "deepseek-flash",
+  "vision_base_url": "",
+  "vision_api_key": "",
+  "vision_model": ""
+}

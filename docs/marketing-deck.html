@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "ZK";
+    src: url("FONT_URL") format("woff2");
+    font-display: block;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --paper: #f7f1e3;
+    --ink: #2e2821;
+    --ink-2: #6b6257;
+    --ink-3: #9c9284;
+    --marker: #ffe86b;
+  }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    font-family: "ZK", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink); background: var(--paper); overflow: hidden;
+  }
+  .slide {
+    position: relative; width: 1080px; height: 1350px; padding: 66px 76px 44px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .bg-dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(96,81,62,.13) 1px, transparent 1.3px);
+    background-size: 26px 26px; pointer-events: none;
+  }
+  .tape { position: absolute; width: 240px; height: 54px; background: rgba(226,205,158,.85); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  h1 { font-size: 94px; line-height: 1.14; letter-spacing: .02em; }
+  h2 { font-size: 66px; line-height: 1.2; }
+  .hl {
+    background: linear-gradient(100deg, transparent 0 1%, var(--marker) 3% 97%, transparent 99%);
+    background-size: 100% 46%; background-position: 0 84%; background-repeat: no-repeat; padding: 0 6px;
+  }
+  .sub { font-size: 30px; color: var(--ink-2); line-height: 1.6; }
+  .tag {
+    display: inline-block; padding: 8px 22px; border: 2.5px solid var(--ink);
+    border-radius: 999px; font-size: 26px; background: #fffdf6;
+  }
+  .grow { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .phone {
+    position: relative; border: 10px solid #2e2821; border-radius: 52px;
+    background: #2e2821; box-shadow: 0 26px 60px rgba(46,40,33,.28); overflow: hidden;
+  }
+  .phone img { display: block; width: 100%; }
+  .phone::after {
+    content: ""; position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
+    width: 120px; height: 24px; background: #2e2821; border-radius: 0 0 16px 16px;
+  }
+  .card { background: #fffdf6; border: 3px solid var(--ink); border-radius: 18px; padding: 28px 32px; box-shadow: 5px 6px 0 rgba(46,40,33,.13); }
+  .feat {
+    background: #fffdf6; border: 3px solid var(--ink); border-radius: 16px;
+    padding: 24px 24px; box-shadow: 5px 6px 0 rgba(46,40,33,.12);
+  }
+  .feat .ico { font-size: 42px; }
+  .feat .t { font-size: 30px; margin-top: 8px; }
+  .feat .d { font-size: 20px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 23px; color: var(--ink-3); padding-top: 14px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 24px; }
+  .stat { flex: 1; background: #fffdf6; border: 3px solid var(--ink); border-radius: 16px; padding: 20px 24px; box-shadow: 5px 6px 0 rgba(46,40,33,.12); }
+  .stat .k { font-size: 42px; }
+  .stat .v { font-size: 21px; color: var(--ink-2); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const SHOTS = {
+  overview: "SHOT_OVERVIEW",
+  bills: "SHOT_BILLS",
+  timetable: "SHOT_TIMETABLE",
+  envelope: "SHOT_ENVELOPE",
+};
+const slide = Number(location.hash.replace("#", "") || 0);
+
+/* ---------------- 1. 封面 ---------------- */
+const T1 = `
+  <div class="slide" style="padding:0">
+    <div class="bg-dots"></div>
+    <div class="tape" style="left:52px;top:-20px;transform:rotate(-4deg)"></div>
+
+    <div style="position:absolute;left:76px;top:86px;width:560px">
+      <div class="tag">个人生活助理 · 全套源码</div>
+      <h1 style="margin-top:38px">不是<br><span class="hl">后台管理</span><br>是手账本</h1>
+      <p class="sub" style="margin-top:32px">课表夹在写字板上<br>推送塞进信封里<br>勾选框和键盘都是手画的</p>
+      <div style="margin-top:34px;display:flex;gap:14px;flex-wrap:wrap">
+        <span class="tag" style="background:var(--marker)">课表</span>
+        <span class="tag" style="background:var(--marker)">待办</span>
+        <span class="tag" style="background:var(--marker)">记账</span>
+        <span class="tag" style="background:var(--marker)">推送</span>
+      </div>
+    </div>
+
+    <div class="phone" style="position:absolute;right:34px;top:92px;width:372px;height:812px">
+      <img src="${SHOTS.overview}">
+    </div>
+
+    <div style="position:absolute;left:76px;width:560px;bottom:112px;display:flex;gap:16px">
+      <div class="stat"><div class="k">0</div><div class="v">第三方依赖</div></div>
+      <div class="stat"><div class="k">100%</div><div class="v">手写界面</div></div>
+      <div class="stat"><div class="k">3 分钟</div><div class="v">跑起来</div></div>
+    </div>
+
+    <div class="foot" style="position:absolute;left:76px;right:76px;bottom:42px">
+      <span>React + TypeScript</span><span>Python 零依赖后端</span>
+    </div>
+  </div>`;
+
+/* ---------------- 2. 信封 ---------------- */
+const T2 = `
+  <div class="slide">
+    <div class="bg-dots"></div>
+    <h2 style="margin-top:10px">推送装在<br><span class="hl">信封</span>里</h2>
+    <div class="grow" style="align-items:center">
+      <p class="sub" style="text-align:center;margin-bottom:24px">点一下露出信纸 → 再点抽出来看全文 → 点模糊处收回</p>
+      <div class="phone" style="width:424px;height:812px">
+        <img src="${SHOTS.envelope}">
+      </div>
+    </div>
+    <div class="foot"><span>早报 · 明日预告 · 课前提醒</span><span>Web Push</span></div>
+  </div>`;
+
+/* ---------------- 3. 功能 ---------------- */
+const T3 = `
+  <div class="slide">
+    <div class="bg-dots"></div>
+    <h2>能做什么</h2>
+    <div class="grow" style="flex-direction:row;align-items:center;gap:44px;justify-content:flex-start;padding-top:10px">
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+        <div class="feat"><div class="ico">📚</div><div class="t">课表</div><div class="d">周视图、自定义周次</div></div>
+        <div class="feat"><div class="ico">📋</div><div class="t">待办</div><div class="d">撕纸机完成、左滑删除</div></div>
+        <div class="feat"><div class="ico">🧾</div><div class="t">记账</div><div class="d">收支、账户、报销回补</div></div>
+        <div class="feat"><div class="ico">💰</div><div class="t">预算</div><div class="d">月预算、仪表盘筛选</div></div>
+        <div class="feat"><div class="ico">🔔</div><div class="t">推送</div><div class="d">天气穿衣、课前提醒</div></div>
+        <div class="feat"><div class="ico">✍️</div><div class="t">一句话记账</div><div class="d">「午饭 18 奶茶 12」</div></div>
+      </div>
+      <div class="phone" style="width:318px;height:688px;flex:0 0 auto">
+        <img src="${SHOTS.bills}">
+      </div>
+    </div>
+    <div class="foot"><span>还有：多账户 · 转账 · 报销 · 分类管理 · 桌面侧栏</span><span>PWA</span></div>
+  </div>`;
+
+/* ---------------- 4. 技术 ---------------- */
+const T4 = `
+  <div class="slide">
+    <div class="bg-dots"></div>
+    <h2>技术上也不糊弄</h2>
+    <div class="grow" style="gap:22px;padding-top:34px">
+      <div class="card">
+        <div style="font-size:34px">后端零第三方依赖</div>
+        <div class="sub" style="margin-top:8px;font-size:26px">只用 Python 标准库 + SQLite，拷过去就能跑，不用 pip install</div>
+      </div>
+      <div class="card">
+        <div style="font-size:34px">Web Push 自己写的</div>
+        <div class="sub" style="margin-top:8px;font-size:26px">纯 Node 实现 aes128gcm + VAPID，不依赖任何推送服务商</div>
+      </div>
+      <div class="card">
+        <div style="font-size:34px">没有一个 UI 组件库</div>
+        <div class="sub" style="margin-top:8px;font-size:26px">数字键盘、日期键盘、勾选框、信封、写字板全是手写 CSS</div>
+      </div>
+      <div class="card" style="background:var(--ink);color:var(--paper);border-color:var(--ink)">
+        <code style="color:var(--paper)">$ python server.py &nbsp;→&nbsp; http://127.0.0.1:8787</code>
+      </div>
+    </div>
+    <div class="foot"><span>React 19 + Vite</span><span>MIT 依赖 · 可商用</span></div>
+  </div>`;
+
+/* ---------------- 5. 交付 ---------------- */
+const T5 = `
+  <div class="slide">
+    <div class="bg-dots"></div>
+    <h2>买的是什么</h2>
+    <div class="grow" style="gap:18px;padding-top:34px">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:32px">完整源码（前端 + 后端）</span><span class="tag" style="background:var(--marker)">✓</span>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:32px">中文文档：3 分钟跑起来</span><span class="tag" style="background:var(--marker)">✓</span>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:32px">示例数据脚本，跑起来就有内容</span><span class="tag" style="background:var(--marker)">✓</span>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:32px">商用授权（可交付给客户）</span><span class="tag" style="background:var(--marker)">✓</span>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;opacity:.55">
+        <span style="font-size:32px">服务器 / 域名 / 部署代劳</span><span class="tag">✗</span>
+      </div>
+      <p class="sub" style="margin-top:12px;text-align:center">会一点命令行就能跑；想改界面需要会 React</p>
+    </div>
+    <div class="foot"><span>Python 3.9+</span><span>Node 18+（推送与前端构建）</span></div>
+  </div>`;
+
+/* ---------------- 6. 对比 ---------------- */
+const T6 = `
+  <div class="slide" style="padding:0">
+    <div class="bg-dots"></div>
+    <h2 style="position:absolute;left:76px;top:64px">两个界面，一眼看出差别</h2>
+
+    <div style="position:absolute;left:76px;top:230px;width:430px">
+      <div class="tag" style="color:var(--ink-3)">普通记账 App</div>
+      <div class="card" style="margin-top:22px;min-height:600px;opacity:.65">
+        <div style="height:52px;background:#e4e4e4;border-radius:8px;margin-bottom:22px"></div>
+        <div style="height:52px;background:#e4e4e4;border-radius:8px;margin-bottom:22px"></div>
+        <div style="height:52px;background:#e4e4e4;border-radius:8px;margin-bottom:22px"></div>
+        <div style="height:52px;background:#e4e4e4;border-radius:8px;margin-bottom:22px"></div>
+        <div style="height:52px;background:#e4e4e4;border-radius:8px;margin-bottom:22px"></div>
+        <div style="height:52px;background:#e4e4e4;border-radius:8px"></div>
+      </div>
+    </div>
+
+    <div style="position:absolute;right:96px;top:230px;display:flex;flex-direction:column;align-items:center">
+      <div class="tag" style="background:var(--marker)">这套</div>
+      <div class="phone" style="width:330px;height:714px;margin-top:22px;border-width:8px;border-radius:40px">
+        <img src="${SHOTS.bills}">
+      </div>
+    </div>
+
+    <div style="position:absolute;left:76px;top:1030px;width:430px;text-align:center;font-size:27px;color:var(--ink-3)">表单、表格、灰白色</div>
+    <div style="position:absolute;right:96px;top:1030px;width:330px;text-align:center;font-size:27px;color:var(--ink)">纸、手写、有温度</div>
+    <div class="foot" style="position:absolute;left:76px;right:76px;bottom:42px">
+      <span>手账纸质感</span><span>手写体 · 撕纸边 · 荧光笔</span>
+    </div>
+  </div>`;
+
+const slides = [T1, T2, T3, T4, T5, T6];
+document.getElementById("root").innerHTML = slides[slide] || T1;
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+# 运行时数据（含数据库、密钥、推送订阅）——绝对不要提交
+data/
+
+# 个人配置
+config.json
+ai.local.json
+
+# 前端
+web-app/node_modules/
+web-app/dist/
+web-app/preview/
+web-app/dev.log
+
+# 系统
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+# 个人材料（简历、决策记录含联系方式）——绝对不要公开
+docs/career/
+
+# 设计过程稿（58 张，15MB，与运行无关）
+docs/design/
+
+# 小组件设计稿大图
+docs/widget-design/*.png
+docs/widget-design/*.html
+
+# 本机临时
+.ptc-repl-*
+nohup.out
+
+# Xcode 用户状态
+*.xcuserstate
+xcuserdata/

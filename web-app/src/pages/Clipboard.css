@@ -1,0 +1,232 @@
+/* 总览的待办写字板：一块木板 + 金属夹 + 压着的一张纸 */
+
+.clip {
+  position: relative;
+  margin: 22px 0 6px;
+  padding: 17px 8px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px 11px 9px 10px / 10px 10px 11px 9px;
+  background:
+    linear-gradient(158deg, #dcccab 0%, #cfbb95 46%, #c3ac82 100%);
+  box-shadow:
+    0 3px 0 rgba(46, 40, 33, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -7px 14px rgba(120, 96, 60, 0.16);
+}
+
+/* 木纹 */
+.clip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    93deg,
+    rgba(255, 255, 255, 0.07) 0 1.5px,
+    transparent 1.5px 7px
+  );
+  pointer-events: none;
+}
+
+/* 金属夹后半：藏在纸的下面，只露出纸上面那一截 */
+.clip-grip-back {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  z-index: 0;
+  width: 88px;
+  height: 36px;
+  transform: translateX(-50%) rotate(-0.6deg);
+  border: 1.4px solid var(--ink);
+  border-radius: 9px 9px 4px 4px;
+  background: linear-gradient(180deg, #c6bfb2 0%, #a49c8f 48%, #8d867a 100%);
+  box-shadow: 0 2px 0 rgba(46, 40, 33, 0.2), inset 0 2px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* 夹子上方的小孔 */
+.clip-grip-back i {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: rgba(46, 40, 33, 0.42);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* 金属夹前半：压在纸的上沿，做出「夹住」的感觉 */
+.clip-grip {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  z-index: 4;
+  width: 88px;
+  height: 15px;
+  transform: translateX(-50%) rotate(-0.6deg);
+  border: 1.4px solid var(--ink);
+  border-radius: 4px 4px 6px 5px / 3px 3px 5px 5px;
+  background: linear-gradient(180deg, #cdc6b9 0%, #b0a89b 42%, #97907f 100%);
+  box-shadow:
+    0 3px 5px rgba(46, 40, 33, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+/* 前后两半之间那条缝 */
+.clip-grip::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 4px;
+  left: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(46, 40, 33, 0.28);
+}
+
+/* 纸 */
+.clip-sheet {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  padding: 16px 11px 4px;
+  border: 1.3px solid var(--ink);
+  border-radius: 5px 6px 4px 6px / 6px 4px 6px 5px;
+  background: var(--paper-light);
+  box-shadow: 1px 2px 0 rgba(46, 40, 33, 0.12);
+  /* 以夹子为支点歪一点，像随手夹上去的 */
+  transform: rotate(-0.9deg) translateY(1px);
+  transform-origin: 50% 0;
+}
+
+/* 纸左边的红色竖线（像练字本） */
+.clip-sheet::before {
+  content: '';
+  position: absolute;
+  top: 48px;
+  bottom: 8px;
+  left: 30px;
+  z-index: 4;
+  width: 1.2px;
+  background: color-mix(in srgb, var(--danger) 32%, transparent);
+  pointer-events: none;
+}
+
+.clip-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 2px 7px 30px;
+  margin-bottom: 2px;
+  border-bottom: 1.6px solid var(--ink);
+}
+
+.clip-title {
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.clip-count {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.clip-empty {
+  margin: 12px 2px 12px 32px;
+  color: var(--ink-3);
+  font-family: var(--font-hand);
+  font-size: 13px;
+}
+
+/* 纸上的每一条待办：内容往右让开红线，行距贴着纸的节奏 */
+.clip .home-todo-list .li,
+.clip .home-extra-inner .li {
+  gap: 10px;
+  padding: 11px 2px 11px 24px;
+  border-bottom: 1px solid rgba(96, 120, 160, 0.22);
+}
+
+.clip .home-todo-list .li:last-child,
+.clip .home-extra-inner .li:last-child {
+  border-bottom: 1px solid rgba(96, 120, 160, 0.22);
+}
+
+.clip .li .ti {
+  font-size: 13px;
+}
+
+.clip .li .me {
+  color: var(--ink-4);
+}
+
+/* 「接下来这件」用荧光笔标一下，别用整行底色 */
+.clip .li.is-next {
+  background: none;
+  box-shadow: none;
+}
+
+.clip .li.is-next .ti {
+  background: linear-gradient(100deg, transparent 0 1%, color-mix(in srgb, var(--marker) 78%, transparent) 3% 97%, transparent 99%);
+  background-size: 100% 62%;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+}
+
+.clip .home-more {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  margin: 10px 0 4px 28px;
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+.clip .home-more:active {
+  color: var(--ink);
+}
+
+/* 窄屏再紧一点 */
+@media (max-width: 360px) {
+  .clip {
+    padding: 22px 6px 8px;
+  }
+
+  .clip-sheet {
+    padding: 10px 8px 2px;
+  }
+
+  .clip-sheet::before {
+    left: 24px;
+  }
+
+  .clip .home-todo-list .li,
+  .clip .home-extra-inner .li {
+    padding-left: 20px;
+  }
+}
+
+/* 滑开时让操作按钮压在色块上 1px：纸是歪的，斜着渲染会出现一条细缝 */
+.clip .home-swipe[data-open] .swipe-row__action {
+  z-index: 2;
+}
+
+/* 待办行里更醒目的截止说法（今天 / 明天 / 已过期） */
+.li-b .me .over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* 首页写字板里的「左滑」提示：只在用户没用过时出现一次 */
+.clip .swipe-hint {
+  margin: 8px 2px 4px 32px;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}

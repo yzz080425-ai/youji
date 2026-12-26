@@ -1,0 +1,209 @@
+.shredder {
+  position: relative;
+  width: min(var(--sh-w), 100%);
+  height: var(--sh-h);
+  color: var(--sh-ink);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.shredder[data-disabled] {
+  opacity: 0.6;
+}
+
+.shredder__list {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--sh-fall) + var(--sh-slit-h));
+  left: 0;
+  z-index: 1;
+  max-height: calc(var(--sh-h) - var(--sh-fall) - var(--sh-slit-h));
+  margin: 0;
+  padding: 0 var(--sh-inset);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 24, 26, 0.16) transparent;
+  clip-path: inset(-9999px -9999px 0 -9999px);
+}
+
+.shredder__list:focus-visible {
+  outline: 2px solid #4c7a34;
+  outline-offset: 2px;
+}
+
+.shredder__list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.shredder__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.shredder__list::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: rgba(22, 24, 26, 0.16);
+}
+
+.shredder__slot {
+  position: relative;
+  margin-bottom: var(--sh-gap);
+}
+
+.shredder__slot[data-active] {
+  z-index: 2;
+}
+
+.shredder__slot[data-gone] {
+  pointer-events: none;
+}
+
+.shredder__item {
+  position: relative;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: 50% 50%;
+}
+
+.shredder__slot[data-active] .shredder__item {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  will-change: transform, filter;
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  transition: filter 240ms ease;
+}
+
+/* 拖拽期间放开列表底部裁剪，否则卡片往碎纸机方向拖会被裁掉 */
+.shredder__list[data-dragging] {
+  clip-path: inset(-9999px);
+  overflow: visible;
+}
+
+.shredder__item[data-state='drag'] {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.22));
+}
+
+.shredder__item[data-state='feed'] {
+  cursor: default;
+  pointer-events: none;
+}
+
+.shredder[data-disabled] .shredder__item {
+  cursor: default;
+}
+
+.shredder__scroll {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shredder__scroll button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #ebebe7;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  color: #6b716d;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shredder__scroll button:active {
+  transform: scale(0.94);
+}
+
+.shredder__scroll button:focus-visible {
+  outline: 2px solid #4c7a34;
+  outline-offset: 1px;
+}
+
+.shredder[data-disabled] .shredder__scroll button {
+  cursor: default;
+}
+
+.shredder__slit {
+  position: absolute;
+  right: var(--sh-slit-inset);
+  bottom: var(--sh-fall);
+  left: var(--sh-slit-inset);
+  z-index: 3;
+  height: var(--sh-slit-h);
+  border-radius: 999px;
+  background: var(--sh-slit);
+  will-change: transform;
+}
+
+.shredder__fall {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: var(--sh-fall);
+  pointer-events: none;
+}
+
+.shredder__canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--sh-over));
+  width: calc(100% + var(--sh-over) * 2);
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shredder__slot[data-active] .shredder__item {
+    transition: none;
+  }
+}
+
+.todo-card {
+  background: #fff;
+  border: 1px solid #ebebe7;
+  border-radius: 14px;
+  padding: 14px 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  color: #16181a;
+}
+.todo-card .t { font-size: 14px; }
+.todo-card .m { font-size: 10.5px; color: #9aa09b; margin-top: 4px; }
+
+/* 上下滚动按钮
+   试过用 ::before 把触控区扩到 44px，但撞了两堵墙：
+     1. inset 基于 padding box（34 - 2px border = 32），算出来是 32×42 不是 34×44；
+     2. 下按钮下方的扩展区落在 .shredder__scroll 容器外，真实点击落到 DIV，点不动。
+   而水平方向本来就只有 37px 可用（stage 352 - 卡片右边界 326 - 文字右边界 310），
+   做宽必然压字。所以不再假装有 44px —— 就是 34×34，诚实一点。
+   列表本身可以直接手指滑动，这两个按钮是精确滚动的辅助，不是唯一入口。 */
+.page .shredder__scroll {
+  right: 6px;
+  gap: 10px;
+}
+
+.page .shredder__scroll button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 3px var(--paper, #f8f5ee),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+}

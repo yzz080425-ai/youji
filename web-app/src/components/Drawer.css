@@ -1,0 +1,223 @@
+.drawer-mask {
+  position: fixed;
+  inset: 0;
+  /* 盖住页面上所有内容（纸夹、小助书签、底部导航…），只让日期选择器和 toast 在它上面 */
+  z-index: 120;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, backdrop-filter 0.3s ease;
+  backdrop-filter: blur(0);
+}
+
+/* 暗色遮罩单独一层：往下拖时只淡这一层，抽屉本身保持不透明 */
+.drawer-mask::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.34);
+  opacity: var(--mask-alpha, 1);
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+
+.drawer-mask.on {
+  opacity: 1;
+  pointer-events: auto;
+  backdrop-filter: blur(2px);
+}
+
+.drawer {
+  background: #fff;
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  transform: translateY(102%);
+  will-change: transform;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.38s cubic-bezier(0.22, 1.16, 0.36, 1), box-shadow 0.38s ease;
+}
+
+.drawer-mask.on .drawer {
+  transform: translateY(0);
+  box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.drawer-mask:not(.on) .drawer {
+  transition: transform 0.3s cubic-bezier(0.45, 0.05, 0.55, 0.95), box-shadow 0.3s ease;
+}
+
+.drawer-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ebebe7;
+  margin: 2px auto 12px;
+}
+
+.drawer h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.sec {
+  border-radius: 14px;
+  padding: 12px 13px;
+  background: #fafaf8;
+  margin-bottom: 12px;
+}
+
+.sec .f {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.sec .f:last-child {
+  margin-bottom: 0;
+}
+
+.sec .f > span {
+  font-size: 10px;
+  color: #8a8f8c;
+}
+
+.sec input,
+.sec select {
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid #e7e9e4;
+  background: #fff;
+  color: #16181a;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.sec input:focus,
+.sec select:focus {
+  border-color: #4c7a34;
+}
+
+.sec .row {
+  display: flex;
+  gap: 9px;
+}
+
+.sec .row .f {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 360px) {
+  .sec .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.drawer-btns {
+  display: flex;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.drawer-btns button {
+  display: grid;
+  flex: 1;
+  min-height: 44px;
+  padding: 13px;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid #e7e9e4;
+  background: #fff;
+  color: #16181a;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.drawer-btns .hold-button {
+  flex: 1;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e7c9c5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+  color: #c2412d;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.drawer-btns .hold-button:not(:disabled):hover {
+  background: #fff7f6;
+}
+
+.drawer-btns .hold-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.drawer-btns button.primary {
+  background: #4c7a34;
+  border-color: #4c7a34;
+  color: #fff;
+  font-weight: 600;
+}
+
+.drawer-btns button.danger {
+  color: #c2412d;
+  border-color: #eac9c2;
+}
+
+.drawer-btns button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer-mask {
+    transition: none !important;
+  }
+
+  .drawer {
+    transform: none !important;
+  }
+}
+/* 拉手：一整条都可以按住拖，不只是那 4px 的小横杠 */
+.drawer-grab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  margin: -6px -18px 2px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.drawer-grab:active {
+  cursor: grabbing;
+}
+
+.drawer-grab .drawer-handle {
+  margin: 0;
+  transition: width 0.16s ease, background 0.16s ease;
+}
+
+.drawer-grab:active .drawer-handle {
+  width: 54px;
+  background: #cfcfc6;
+}

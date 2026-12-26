@@ -1,0 +1,645 @@
+/* AI assistant: floating panel + full page, on the paper theme. */
+/* The tab's look (left binding tab) lives in looseleaf.css; here we only keep
+   the parts the drag gesture needs. */
+.ai-fab {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ai-fab svg {
+  transition: transform 0.26s cubic-bezier(0.22, 1.16, 0.36, 1);
+}
+
+.ai-fab.on svg {
+  transform: rotate(45deg) scale(0.88);
+}
+
+.ai-panel {
+  position: fixed;
+  right: 18px;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 36px));
+  height: min(620px, calc(100dvh - 120px));
+  overflow: hidden;
+  border: 1px solid var(--paper-edge);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 18px 50px rgba(55, 39, 20, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(10px, 64px, 0) scale(0.18);
+  transform-origin: 100% 100%;
+  transition:
+    opacity 0.18s ease,
+    transform 0.26s cubic-bezier(0.4, 0, 0.8, 0.2),
+    visibility 0s 0.26s;
+}
+
+.ai-panel.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity 0.24s ease,
+    transform 0.56s cubic-bezier(0.3, 0.06, 0.2, 1.06),
+    visibility 0s;
+}
+
+.ai-panel.on .ai-log {
+  animation: ai-content-in 0.34s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-panel.on .ai-composer {
+  animation: ai-content-in 0.34s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-full {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg);
+  animation: ai-full-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 从左边拉出来的那一瞬间不要重新播放入场动画。 */
+.ai-full.instant {
+  animation: none;
+}
+
+/* 书签从右边滑进来：初始整张停靠在右边外侧。 */
+.ai-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ai-sheet.dragging {
+  transition: none;
+}
+
+@keyframes ai-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ai-full-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-panel,
+  .ai-panel.on,
+  .ai-panel.on .ai-log,
+  .ai-panel.on .ai-composer,
+  .ai-full,
+  .ai-fab svg {
+    animation: none;
+    transition: none;
+  }
+}
+
+.ai-full-inner {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  height: 100dvh;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  box-shadow: 0 0 70px rgba(55, 39, 20, 0.08);
+}
+
+.ai-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+.ai-head-full {
+  min-height: 62px;
+  padding: 12px 18px;
+  /* 状态栏 / 灵动岛：原生壳注入 --yj-safe-top，浏览器用 env() */
+  padding-top: calc(12px + max(env(safe-area-inset-top, 0px), var(--yj-safe-top, 0px)));
+}
+
+.ai-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ai-title strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-title span {
+  color: var(--ink-3);
+  font-size: 9.5px;
+}
+
+.ai-head-actions {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+/* 全屏小助的返回键：做大到 38pt，加一圈描边，拇指够得到 */
+.ai-head-full .ai-back {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1.2px solid rgba(46, 40, 33, 0.18);
+  border-radius: 11px;
+  background: var(--paper-light, #fdfbf6);
+  color: var(--ink);
+}
+
+.ai-head-full .ai-back:active {
+  transform: scale(0.94);
+  background: rgba(46, 40, 33, 0.06);
+}
+
+.ai-head-actions button,
+.ai-head-btn {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ai-head-actions button:hover,
+.ai-head-btn:hover {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.ai-head-btn:first-child {
+  margin-right: 2px;
+  font-size: 24px;
+}
+
+.ai-head-actions button:focus-visible,
+.ai-head-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ai-log {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 14px 14px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 76, 45, 0.22) transparent;
+}
+
+.ai-full .ai-log {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 22px 10px;
+}
+
+.ai-log::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ai-log::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: rgba(100, 76, 45, 0.22);
+}
+
+.ai-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.ai-msg.user {
+  align-items: flex-end;
+  align-self: flex-end;
+  /* 宽度限制放在消息层，气泡用 100%。
+     直接把 88% 写在气泡上时，父容器宽度是收缩的，
+     百分比会算成一个字宽——「你好」就会竖着排。 */
+  max-width: min(88%, 100%);
+}
+
+.ai-msg.user .ai-bubble,
+.ai-msg.assistant .ai-bubble {
+  max-width: 100%;
+}
+
+.ai-bubble {
+  max-width: 88%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  border-top-left-radius: 4px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+
+.ai-msg.user .ai-bubble {
+  border-color: var(--accent);
+  border-radius: 14px;
+  border-top-right-radius: 4px;
+  background: var(--accent);
+  color: #fbf8f1;
+}
+
+.ai-thinking {
+  color: var(--ink-3);
+}
+
+.ai-image {
+  max-width: 190px;
+  max-height: 160px;
+  margin-bottom: 2px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ai-chips button {
+  padding: 6px 9px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 18px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 10.5px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-chips button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ai-chips button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ai-action {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 2px;
+  padding: 10px 11px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 12px;
+  background: var(--paper-field);
+  color: var(--ink);
+  box-shadow: 0 2px 7px rgba(75, 53, 28, 0.06);
+}
+
+.ai-action-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.ai-action-status {
+  color: var(--ink-3);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.ai-action-amt {
+  margin-top: 3px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-action-title {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ai-action-line {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.ai-action-line.dim {
+  color: var(--ink-3);
+}
+
+.ai-action-err {
+  margin-top: 5px;
+  color: var(--danger);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.ai-action-btns {
+  display: flex;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.ai-action-btns button {
+  flex: 1;
+  padding: 8px 9px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 9px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ai-action-btns button:hover {
+  background: var(--paper-deep);
+}
+
+.ai-action-btns button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fbf8f1;
+  font-weight: 600;
+}
+
+.ai-action-btns button.primary:hover {
+  background: #1f3b7a;
+}
+
+.ai-action-btns button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ai-action-note {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+.ai-action-note.ok {
+  color: var(--accent);
+}
+
+.ai-composer {
+  flex: 0 0 auto;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+.ai-full .ai-composer {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+}
+
+.ai-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 6px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 10px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-size: 9.5px;
+}
+
+.ai-preview img {
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.ai-preview span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-preview button {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ai-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.ai-attach {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--paper-edge);
+  border-radius: 10px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ai-attach:hover {
+  background: var(--paper-deep);
+}
+
+.ai-input-row textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  max-height: 96px;
+  padding: 9px 11px;
+  resize: none;
+  border: 1px solid var(--paper-edge);
+  border-radius: 11px;
+  background: var(--paper-field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+  outline: none;
+}
+
+.ai-input-row textarea:focus {
+  border-color: var(--accent);
+}
+
+.ai-send {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fbf8f1;
+  cursor: pointer;
+}
+
+.ai-send:hover {
+  background: #1f3b7a;
+}
+
+.ai-send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ai-send:focus-visible,
+.ai-attach:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+
+@media (max-width: 560px) {
+  .ai-panel {
+    right: 10px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    left: 10px;
+    width: auto;
+    height: min(72dvh, 620px);
+  }
+
+  .ai-full .ai-log {
+    padding: 16px 14px 8px;
+  }
+
+  .ai-full .ai-composer {
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .ai-full-inner {
+    border: 0;
+  }
+
+  .ai-bubble {
+    max-width: 92%;
+    font-size: 12.5px;
+  }
+}
+/* 加号：整块是 label，里面一个铺满的透明 file input，
+   iOS 上直接点 input 才会老老实实弹选择器 */
+.ai-attach {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ai-attach .ai-file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+}
+
+.ai-attach:active {
+  background: var(--paper-deep);
+}

@@ -1,0 +1,413 @@
+.accounts-page {
+  padding-bottom: 24px;
+}
+
+.accounts-total {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(55, 39, 20, 0.06);
+}
+
+.accounts-total-k {
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+.accounts-total-num {
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1.4px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.accounts-total-num small {
+  margin-right: 2px;
+  color: var(--ink-2);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.accounts-total-sub {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 10.5px;
+}
+
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.account-card {
+  width: 100%;
+  border: 1px solid var(--paper-edge);
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+/* 两种鲜艳纸色交替（位置不动）：卡片和行内纸面共用同一个色，头像反过来配色 */
+.account-card[data-tone='hi'] {
+  --tone-card: color-mix(in srgb, var(--marker) 34%, var(--paper-field));
+  border-color: color-mix(in srgb, var(--marker) 62%, var(--paper-edge));
+}
+
+.account-card[data-tone='mint'] {
+  --tone-card: color-mix(in srgb, var(--sage) 62%, var(--paper-field));
+  border-color: color-mix(in srgb, var(--sage) 78%, var(--paper-edge));
+}
+
+.account-card[data-tone] {
+  background: var(--tone-card);
+}
+
+/* 行内纸面用同一个色，压过 looseleaf.css 里那条旧的 paper-light */
+.account-card[data-tone] .account-row {
+  background: var(--tone-card);
+}
+
+.account-card[data-tone] .account-row:hover {
+  background: color-mix(in srgb, var(--ink) 6%, var(--tone-card));
+}
+
+.account-card[data-tone='hi'] .account-avatar {
+  background: color-mix(in srgb, var(--sage) 58%, #ffffff);
+}
+
+.account-card[data-tone='mint'] .account-avatar {
+  background: color-mix(in srgb, var(--marker) 58%, #ffffff);
+}
+
+.account-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  box-sizing: border-box;
+  transition: background 0.16s ease, border-color 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+  height: 100%;
+}
+
+.account-row:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.account-swipe {
+  display: block;
+  width: 100%;
+}
+
+.account-swipe .swipe-row__surface {
+  padding: 0;
+}
+
+.account-swipe .account-row {
+  height: 100%;
+}
+
+.account-avatar {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--paper-deep);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.account-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.account-name {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-sub {
+  color: var(--ink-3);
+  font-size: 9.5px;
+}
+
+.account-balance {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-chev {
+  flex: 0 0 auto;
+  color: var(--ink-3);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.accounts-hint {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.account-form-name {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 10.5px;
+}
+
+.account-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 11px;
+  background: var(--paper-field);
+}
+
+.account-input-wrap span {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.account-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-form-hint {
+  color: var(--ink-3);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.account-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.account-form-actions .btn {
+  flex: 1;
+  padding: 10px;
+}
+
+.account-form-actions .btn.primary {
+  flex: 1.4;
+}
+
+.account-add {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  border: 1.5px dashed var(--paper-edge);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.account-add:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.account-group {
+  margin-top: 20px;
+}
+
+.account-group-hd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 2px 8px;
+}
+
+.account-group-title {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-group-sub {
+  color: var(--ink-3);
+  font-size: 9.5px;
+}
+
+.account-balance.is-credit {
+  color: #c2412d;
+}
+
+.account-repay {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.account-repay:hover {
+  border-color: var(--accent);
+}
+
+.account-kind-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 12px;
+  background: var(--paper-field);
+}
+
+.account-kind-tabs button {
+  flex: 1;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.account-kind-tabs button.on {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(55, 39, 20, 0.12);
+}
+
+.account-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.account-presets button {
+  padding: 6px 11px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.account-presets button.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.account-input-wrap select {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.account-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.account-actions .account-add {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.account-actions .account-transfer {
+  flex: 0 0 auto;
+  width: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  white-space: nowrap;
+  border-style: solid;
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--paper-edge));
+}
+
+/* 账户页也用同一个金额按钮样式 */
+.account-input-wrap .pad-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.account-input-wrap .pad-field.empty {
+  color: var(--ink-4);
+  font-size: 13px;
+}

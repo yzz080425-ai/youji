@@ -1,0 +1,213 @@
+.todos-page {
+  padding-bottom: 8px;
+}
+
+.shred-hint {
+  margin-top: 14px;
+  margin-bottom: 2px;
+}
+
+.shred-stage {
+  position: relative;
+}
+
+.shredder {
+  margin: 10px auto 0;
+}
+
+.shred-empty {
+  position: absolute;
+  top: 96px;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+  text-align: center;
+  animation: shred-empty-in 0.35s ease both;
+}
+
+.shred-empty div {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.shred-empty span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+@keyframes shred-empty-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shred-empty {
+    animation: none;
+  }
+}
+
+.done-list {
+  margin-top: 2px;
+}
+
+.done-swipe .swipe-row__clip,
+.done-swipe .swipe-row__surface {
+  background-color: var(--bg);
+}
+
+.done-swipe .swipe-row__surface {
+  gap: 0;
+  padding: 0;
+  color: var(--ink);
+}
+
+.done-swipe .swipe-row__surface .done-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.done-list > .done-swipe:last-child .done-row {
+  border-bottom: none;
+}
+
+.done-row {
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.done-row:last-child {
+  border-bottom: none;
+}
+
+.done-row .me {
+  margin-top: 3px;
+}
+/* ------------------------------------------------ 作业导入（低调入口 + 抽屉） */
+.hw-link {
+  margin-left: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 10px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.hw-link:hover {
+  color: var(--ink);
+}
+
+.hw-body {
+  display: grid;
+  gap: 10px;
+}
+
+.hw-lead {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+.hw-text {
+  width: 100%;
+  min-height: 86px;
+  padding: 9px 10px;
+  border: 1px solid var(--line-solid);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.hw-text:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.hw-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hw-pick {
+  padding: 6px 10px;
+  border: 1.2px dashed var(--line-solid);
+  border-radius: 9px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.hw-pick:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.hw-file {
+  font-size: 9.5px;
+  color: var(--ink-3);
+  word-break: break-all;
+}
+
+.hw-file-input {
+  display: none;
+}
+
+.hw-list {
+  display: grid;
+  gap: 6px;
+  max-height: 210px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+
+.hw-list li {
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: var(--paper-field);
+}
+
+.hw-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.hw-title {
+  flex: 1;
+  font-size: 12px;
+}
+
+.hw-due {
+  font-size: 10px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}

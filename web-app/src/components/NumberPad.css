@@ -1,0 +1,172 @@
+.numpad-mask {
+  position: fixed;
+  inset: 0;
+  /* 在抽屉(120)之上，日期选择器(400)之下 */
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.28);
+  animation: numpad-fade 0.18s ease;
+}
+
+.numpad {
+  width: 100%;
+  max-width: 540px;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1.4px solid var(--ink);
+  border-radius: 20px 20px 0 0;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(96, 81, 62, 0.1) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  box-shadow: 0 -14px 34px rgba(42, 36, 32, 0.18);
+  animation: numpad-rise 0.24s cubic-bezier(0.22, 1.16, 0.36, 1);
+}
+
+.numpad-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.numpad-close {
+  padding: 4px 10px;
+  border: 1px dashed var(--paper-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.numpad-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 2px 6px 8px;
+  border-bottom: 1.4px solid var(--ink);
+}
+
+.numpad-num {
+  color: var(--ink);
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+.numpad-unit {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.numpad-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 2px 3px;
+}
+
+.numpad-quick button {
+  padding: 5px 11px;
+  border: 1.2px solid color-mix(in srgb, var(--ink-3) 45%, transparent);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.numpad-quick button:active {
+  background: var(--marker);
+  border-color: var(--ink);
+}
+
+.numpad-body {
+  display: flex;
+  gap: 7px;
+  padding-top: 9px;
+}
+
+.numpad-grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.numpad-key {
+  display: grid;
+  min-height: 50px;
+  place-items: center;
+  border: 1.3px solid var(--ink);
+  border-radius: 10px 8px 11px 9px / 9px 11px 8px 10px;
+  background: var(--paper-field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(42, 36, 32, 0.16);
+  transition: transform 0.1s ease, background 0.12s ease, box-shadow 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.numpad-key:active {
+  transform: translateY(1px);
+  background: var(--paper-deep);
+  box-shadow: 0 1px 0 rgba(42, 36, 32, 0.16);
+}
+
+.numpad-key.del {
+  color: var(--ink-2);
+}
+
+.numpad-done {
+  flex: 0 0 74px;
+  border: 1.3px solid var(--accent);
+  border-radius: 10px 8px 11px 9px / 9px 11px 8px 10px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(42, 36, 32, 0.28);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.numpad-done:active {
+  background: color-mix(in srgb, var(--accent) 82%, #000);
+}
+
+@keyframes numpad-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes numpad-rise {
+  from { transform: translateY(28px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .numpad,
+  .numpad-mask {
+    animation: none;
+  }
+}
+
+.numpad-gap {
+  display: block;
+  min-height: 50px;
+}

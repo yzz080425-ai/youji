@@ -1,0 +1,500 @@
+.fd {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 4px 0 18px;
+}
+
+.fd-receipt {
+  position: relative;
+  padding: 14px 15px 10px;
+  border: 1.5px solid var(--ink, #2e2821);
+  border-radius: 4px 10px 6px 9px;
+  background: var(--paper-light, #fbf6eb);
+  box-shadow: 2px 3px 0 rgba(46, 40, 33, 0.12);
+  font-family: var(--font-mono, inherit);
+}
+
+.fd-receipt-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed var(--ink-3, #918574);
+}
+
+.fd-receipt-brand {
+  color: var(--ink-2, #5c5245);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.fd-receipt-date {
+  color: var(--ink-3, #918574);
+  font-size: 9.5px;
+}
+
+.fd-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  color: var(--ink-2, #5c5245);
+  font-size: 12px;
+}
+
+.fd-minus {
+  color: #c2412d;
+}
+
+.fd-plus {
+  color: #3b7a4b;
+}
+
+.fd-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 9px;
+  border-top: 1.5px solid var(--ink, #2e2821);
+  color: var(--ink, #2e2821);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.fd-ring {
+  position: relative;
+  font-family: var(--font-hand, inherit);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.fd-ring::before {
+  content: '';
+  position: absolute;
+  inset: -7px -9px;
+  border: 1.8px solid var(--primary, #df6b3c);
+  border-radius: 48% 52% 50% 46%;
+  transform: rotate(-3deg);
+}
+
+.fd-receipt-foot {
+  margin-top: 11px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ink-3, #918574);
+  color: var(--ink-3, #918574);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.fd-receipt-small .fd-ring {
+  font-size: 16px;
+}
+
+.fd-card {
+  padding: 14px;
+  border: 1.4px solid var(--ink, #2e2821);
+  border-radius: 10px 8px 12px 9px;
+  background: var(--card, #fffdf6);
+}
+
+.fd-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.fd-h span:first-child {
+  color: var(--ink, #2e2821);
+  font-family: var(--font-hand, inherit);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fd-h-sub {
+  color: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 9px;
+}
+
+.fd-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 74px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--ink, #2e2821);
+}
+
+.fd-bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px 2px 0 0;
+  background: rgba(46, 40, 33, 0.12);
+}
+
+.fd-bar.has {
+  background: var(--primary, #df6b3c);
+}
+
+.fd-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 8.5px;
+}
+
+.fd-donut-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fd-donut {
+  flex: 0 0 132px;
+  width: 132px;
+  height: 132px;
+}
+
+.fd-donut-num {
+  fill: var(--ink, #2e2821);
+  font-family: var(--font-hand, inherit);
+  /* 中心数字要落在环孔里，长了会压到环上 */
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+
+.fd-donut-sub {
+  fill: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 7px;
+}
+
+.fd-legend {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fd-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+
+.fd-legend i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.fd-legend-name {
+  flex: 1;
+  overflow: hidden;
+  color: var(--ink-2, #5c5245);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fd-legend-val {
+  color: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 9px;
+}
+
+.fd-legend-amt {
+  color: var(--ink, #2e2821);
+  font-family: var(--font-mono, inherit);
+  font-size: 9.5px;
+}
+
+.fd-note {
+  padding: 13px 14px;
+  border: 1.2px solid #c9b58a;
+  border-radius: 3px 8px 4px 7px;
+  background: #f6e9a8;
+  box-shadow: 2px 2px 0 rgba(46, 40, 33, 0.1);
+  color: var(--ink, #2e2821);
+  font-size: 11.5px;
+  line-height: 1.5;
+  transform: rotate(-0.5deg);
+}
+
+.fd-note-h {
+  margin-bottom: 4px;
+  font-family: var(--font-hand, inherit);
+  font-weight: 700;
+}
+
+.fd-note p {
+  margin: 2px 0;
+}
+
+.fd-empty {
+  color: var(--ink-3, #918574);
+  font-size: 11px;
+}
+
+.fd-wrap {
+  margin: 4px 0 14px;
+}
+
+.fd-wrap > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1.4px solid var(--ink, #2e2821);
+  color: var(--ink, #2e2821);
+  font-family: var(--font-hand, inherit);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fd-wrap > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fd-wrap > summary::after {
+  content: '收起';
+  color: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.fd-wrap:not([open]) > summary::after {
+  content: '展开';
+}
+
+/* ============================================================ 交互与动效 */
+.fd-anim {
+  animation: fd-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-0.2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* 小票数字用等宽，滚动时不抖 */
+.fd-line > span:last-child,
+.fd-ring,
+.fd-receipt-foot,
+.fd-legend-amt,
+.fd-legend-val,
+.fd-day-tip {
+  font-variant-numeric: tabular-nums;
+}
+
+.fd-ring.is-neg {
+  color: #c2412d;
+}
+
+.fd-ring.is-neg::before {
+  border-color: #c2412d;
+}
+
+/* ---------------------------------------------------------- 每日支出柱 */
+.fd-bars {
+  gap: 2px;
+}
+
+.fd-bar-btn {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.fd-bar-btn .fd-bar {
+  width: 100%;
+  border-radius: 2.5px 2px 0 0;
+  background: rgba(46, 40, 33, 0.13);
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, transform 0.16s ease;
+}
+
+.fd-bar-btn.has .fd-bar {
+  background: var(--primary, #df6b3c);
+}
+
+.fd-bar-btn[aria-pressed='true'] .fd-bar {
+  background: var(--ink, #2e2821);
+  transform: scaleX(1.35) scaleY(1.02);
+  transform-origin: bottom center;
+}
+
+.fd-bar-btn:hover .fd-bar {
+  background: color-mix(in srgb, var(--primary, #df6b3c) 78%, #2e2821);
+}
+
+/* 选中柱子脚下一小笔 */
+.fd-day-tip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 20px;
+  margin-top: 7px;
+  color: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 9.5px;
+}
+
+.fd-day-tip strong {
+  color: var(--ink, #2e2821);
+  font-family: var(--font-hand, inherit);
+  font-size: 11px;
+}
+
+.fd-day-tip.on span:not(.fd-day-hint) {
+  color: var(--primary-deep, #b8501f);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fd-day-tip em {
+  font-style: normal;
+  color: var(--ink-3, #918574);
+}
+
+.fd-day-hint {
+  color: var(--ink-4, #a9a094);
+}
+
+/* ---------------------------------------------------------- 环形分类 */
+.fd-seg {
+  cursor: pointer;
+  pointer-events: stroke;
+  transition: stroke-width 0.22s ease, opacity 0.22s ease;
+}
+
+.fd-seg:hover {
+  stroke-width: 18;
+}
+
+.fd.has-cat .fd-seg:not(.on) {
+  opacity: 0.24;
+}
+
+.fd-donut-num,
+.fd-donut-sub {
+  transition: opacity 0.18s ease;
+}
+
+.fd-legend li {
+  margin: 0;
+}
+
+.fd-legend-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border: 1px solid transparent;
+  border-radius: 7px 5px 8px 6px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 10.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fd-legend-btn:hover {
+  background: color-mix(in srgb, var(--paper-deep, #efe7d6) 60%, transparent);
+}
+
+.fd-legend-btn.on {
+  border-color: var(--ink, #2e2821);
+  background: color-mix(in srgb, var(--marker, #f8dc4c) 42%, transparent);
+}
+
+.fd-legend-btn:active {
+  transform: translateX(1px);
+}
+
+.fd-cat-tip {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--ink, #2e2821) 22%, transparent);
+  color: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 9.5px;
+  animation: fd-fade 0.2s ease;
+}
+
+@keyframes fd-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 展开时内容也带一点动效 */
+.fd-wrap[open] > .fd {
+  animation: fd-rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fd-wrap > summary:active {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-anim,
+  .fd-wrap[open] > .fd,
+  .fd-cat-tip {
+    animation: none;
+  }
+
+  .fd-bar-btn .fd-bar,
+  .fd-seg {
+    transition: none;
+  }
+}
+
+/* 柱子区域可横向滑动扫描 */
+.fd-bars {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 收起状态下的一行摘要：让「收起来」也有信息量 */
+.fd-sum {
+  margin-left: 8px;
+  color: var(--ink-3, #918574);
+  font-family: var(--font-mono, inherit);
+  font-size: 11px;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}

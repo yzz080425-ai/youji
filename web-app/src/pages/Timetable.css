@@ -1,0 +1,796 @@
+.page.tt-page {
+  max-width: 760px;
+  padding-bottom: 72px;
+}
+
+.tt-dirty {
+  margin-left: 8px;
+  font-size: 10px;
+  color: #a4502a;
+}
+
+.tt-setup {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 13px;
+  background: var(--card);
+  border-radius: 14px;
+}
+
+.tt-setup .f {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tt-setup .f:first-child {
+  flex: 1 1 auto;
+  max-width: 280px;
+}
+
+.tt-setup .f.num {
+  flex: 0 0 74px;
+}
+
+.tt-setup-tip {
+  max-width: 190px;
+  margin-left: auto;
+  padding-bottom: 4px;
+  align-self: flex-end;
+  color: var(--ink-3);
+  font-size: 9.5px;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.tt-setup .f > span {
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.tt-setup input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line-solid);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.tt-setup input:focus {
+  border-color: var(--accent);
+}
+
+.tt-date-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.tt-date-display {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line-solid);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.tt-date-display svg {
+  flex: 0 0 auto;
+  color: var(--ink-3);
+}
+
+.tt-date-native {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tt-date-native::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tt-date-wrap:focus-within .tt-date-display {
+  border-color: var(--accent);
+}
+
+.tt-scroll {
+  margin-top: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 14px;
+  background: var(--card);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(98, 72, 40, 0.22) transparent;
+}
+
+.tt-grid-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 2px 0;
+}
+
+.tt-grid-hd > span:first-child {
+  color: var(--ink-2);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.tt-swipe {
+  color: var(--accent);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+.tt-grid {
+  position: relative;
+  margin-top: 6px;
+}
+
+.tt-grid .tt-scroll {
+  margin-top: 0;
+}
+
+.tt-fade {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .tt-fade {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    display: block;
+    width: 18px;
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(90deg, rgba(248, 240, 225, 0), var(--card) 82%);
+    pointer-events: none;
+  }
+
+  .tt-swipe {
+    display: inline;
+  }
+}
+
+@media (min-width: 720px) {
+  .tt-swipe {
+    display: none;
+  }
+}
+
+table.tt {
+  width: 100%;
+  min-width: 620px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+table.tt th {
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+table.tt th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 50px;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+table.tt th.today {
+  color: var(--accent);
+}
+
+table.tt td {
+  height: 52px;
+  padding: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+table.tt td:last-child {
+  border-right: none;
+}
+
+table.tt tr:last-child td {
+  border-bottom: none;
+}
+
+table.tt td.pd {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 50px;
+  padding: 8px 2px;
+  background: #fff;
+  color: var(--ink-3);
+  font-size: 9.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+table.tt td.pd time {
+  display: block;
+  margin-top: 2px;
+  color: #b0b5af;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.tt td.tt-cell {
+  position: relative;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+table.tt td.tt-cell::after {
+  content: '+';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c6cbc4;
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+table.tt td.tt-cell:hover {
+  background: #f2f4f8;
+}
+
+table.tt td.tt-cell:hover::after {
+  opacity: 1;
+}
+
+table.tt td.course-cell {
+  padding: 3px;
+  background: #fff;
+}
+
+.course {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 6px 7px;
+  overflow: hidden;
+  border: 1px solid #dce6d3;
+  border-radius: 9px;
+  background: #eef3e9;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 10.5px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.course:hover {
+  background: #e7efdf;
+}
+
+.course b {
+  display: -webkit-box;
+  margin-bottom: 1px;
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.course.single b {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 1;
+}
+
+.course i {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 9px;
+  font-style: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.course.single i {
+  -webkit-line-clamp: 1;
+}
+
+.tt-scroll-hint {
+  margin-top: 6px;
+  padding-right: 64px;
+  color: var(--ink-3);
+  font-size: 9.5px;
+  text-align: right;
+}
+
+@media (min-width: 720px) {
+  .tt-scroll-hint {
+    display: none;
+  }
+}
+
+.tt-periods {
+  margin-top: 14px;
+  padding: 0 13px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.tt-periods summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  color: var(--ink-2);
+  font-size: 11px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tt-periods summary::-webkit-details-marker {
+  display: none;
+}
+
+.tt-periods summary::after {
+  content: '展开';
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.tt-periods[open] summary::after {
+  content: '收起';
+}
+
+.tt-period-list {
+  padding: 0 0 10px;
+}
+
+.tt-period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.tt-period > span {
+  flex: 0 0 38px;
+  color: var(--ink-3);
+  font-size: 10px;
+}
+
+.tt-period input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line-solid);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  outline: none;
+}
+
+.tt-period input:focus {
+  border-color: var(--accent);
+}
+
+.tt-hint {
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 10.5px;
+  line-height: 1.75;
+}
+
+.tt-save {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.tt-week-tip {
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.tt-week-tip.warn {
+  color: var(--danger);
+}
+
+.tt-week-range {
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .tt-setup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tt-setup .f:first-child {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .tt-setup .f.num {
+    flex: none;
+  }
+
+  .tt-setup-tip {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .tt-setup {
+    flex-wrap: wrap;
+  }
+
+  .tt-setup .f:first-child {
+    flex: 1 1 100%;
+  }
+
+  .tt-setup .f.num {
+    flex: 1 1 60px;
+  }
+}
+/* 总周数 / 总节数：用数字键盘的按钮代替输入框 */
+.tt-setup .f.num .pad-field {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.3px solid var(--line-solid);
+  border-radius: 10px;
+  background: var(--paper-field);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tt-setup .f.num .pad-field:active {
+  border-color: var(--accent);
+}
+
+/* 自定义周次选择：一周一个纸片，可以点成几段 */
+.tt-week-pick {
+  margin-top: 6px;
+  padding: 10px 11px;
+  border: 1px dashed var(--line-solid);
+  border-radius: 10px 8px 11px 9px / 9px 11px 8px 10px;
+  background: color-mix(in srgb, var(--paper-field) 70%, transparent);
+}
+
+.tt-week-pick-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--ink-3);
+  font-size: 9.5px;
+}
+
+.tt-week-acts {
+  display: flex;
+  gap: 6px;
+}
+
+.tt-week-acts button {
+  padding: 3px 9px;
+  border: 1px solid var(--line-solid);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 9.5px;
+  cursor: pointer;
+}
+
+.tt-week-acts button:active {
+  background: var(--paper-deep);
+}
+
+.tt-week-chips {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.tt-week-chip {
+  height: 30px;
+  border: 1.2px solid color-mix(in srgb, var(--ink-3) 38%, transparent);
+  border-radius: 8px 6px 9px 7px / 7px 9px 6px 8px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.tt-week-chip:active {
+  transform: translateY(1px);
+}
+
+.tt-week-chip.on {
+  border-color: var(--ink);
+  background: var(--marker);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------ 学习通课表二维码导入（用得很少，做轻） */
+.tt-import-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.tt-import-btn {
+  padding: 3px 1px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 10.5px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tt-import-btn:hover {
+  color: var(--ink);
+}
+
+.tt-import-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.tt-import-input {
+  display: none;
+}
+
+.tt-import-note {
+  margin: 4px 0 0;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+/* 抽屉里的「怎么拿二维码」教程 */
+.tt-qr-help {
+  display: grid;
+  gap: 11px;
+}
+
+.tt-qr-steps {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: qr-step;
+}
+
+.tt-qr-steps li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: start;
+}
+
+.tt-qr-steps li::before {
+  counter-increment: qr-step;
+  content: counter(qr-step);
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.2px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.tt-qr-steps li > b {
+  grid-column: 2;
+  font-size: 12.5px;
+}
+
+.tt-qr-steps li > span {
+  grid-column: 2;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.tt-qr-note {
+  margin: 0;
+  font-size: 9.5px;
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+
+.tt-import-card {
+  margin-top: 10px;
+  padding: 12px 13px 13px;
+  border: 1.2px dashed var(--line-solid);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.tt-import-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tt-import-hd b {
+  font-size: 13px;
+}
+
+.tt-import-list {
+  display: grid;
+  gap: 7px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tt-import-list li {
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--paper-field);
+}
+
+.tt-import-name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tt-import-meta {
+  font-size: 10px;
+  color: var(--ink-2);
+}
+
+.tt-import-sub {
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+.tt-import-tip {
+  margin: 9px 0 0;
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.tt-import-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   移动端可读性修正（2026-12-24）
+   字号不是写在 Timetable.css 就完事的：looseleaf.css 最后加载，
+   里面有 .tt-grid-hd / table.tt th / .course b 的 8.5–9.5px 规则，会把这套覆盖掉。
+   所以这里每条都带 .page.tt-page 前缀，用更高优先级压过它。
+   ========================================================================== */
+
+.page.tt-page .tt-grid-hd > span:first-child {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-family: var(--font-body);
+}
+
+.page.tt-page table.tt th {
+  font-size: 11.5px;
+  padding: 10px 4px;
+  text-transform: none;
+}
+
+.page.tt-page table.tt td.pd {
+  font-size: 11px;
+}
+
+.page.tt-page table.tt td.pd time {
+  font-size: 10px;
+}
+
+.page.tt-page .course b {
+  font-size: 11.5px;
+}
+
+.page.tt-page .course i {
+  font-size: 10px;
+}
+
+.page.tt-page .tt-scroll-hint {
+  font-size: 11px;
+  padding-right: 8px;
+  text-align: left;
+}
+
+.page.tt-page .tt-setup-tip,
+.page.tt-page .tt-setup .f > span {
+  font-size: 11px;
+}
+
+.page.tt-page .tt-save {
+  font-size: 13px;
+}
+
+/* 底部留出导航高度，提示不再被压住 */
+.page.tt-page {
+  padding-bottom: 86px;
+}

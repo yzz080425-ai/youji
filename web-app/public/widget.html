@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=704, initial-scale=1">
+<title>友记 · 桌面组件</title>
+<style>
+/* 超大 XXL 704×344 —— 和 docs/widget-design/xxl-binder-final.html 同一套坐标 */
+@font-face{font-family:"ZCOOL";src:url("/fonts/ZCOOLKuaiLe-Regular.woff2") format("woff2");font-display:swap}
+:root{
+  --mint:#e1ece3;--mint-deep:#d3e3d8;
+  --ink:#2a2420;--ink2:#4a423b;--ink4:#8e887f;--accent:#df6b3c;--marker:#f8dc4c;
+  --butter:#f5eccb;--peach:#f1ddd5;--cardmint:#e1ece3;
+  --d0:#2a2420;--d1:#6b6458;--d2:#8e887f;--d3:#a9a297;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:transparent;overflow:hidden}
+body{font-family:"ZCOOL","PingFang SC",-apple-system,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:0;top:0;width:704px;height:344px;transform-origin:top left}
+
+.w{position:relative;width:704px;height:344px;border-radius:26px;overflow:hidden;
+   background:linear-gradient(180deg,#e9f1ea,var(--mint-deep))}
+.page{position:absolute;top:12px;height:320px;border-radius:10px;
+      background:linear-gradient(180deg,#fdfbf6,#f5f1e8);border:0.5px solid rgba(70,90,78,.22)}
+.pageL{left:12px;width:228px}
+.pageR{left:252px;width:440px}
+.rule{position:absolute;top:14px;height:316px;width:1px;background:rgba(223,107,60,.55)}
+.ruleL{left:218px}
+.ruleR{left:272px}
+
+/* 左页 */
+.card{position:absolute;left:16px;width:198px;border-radius:12px;padding:11px}
+.todo{top:16px;height:195px;background:var(--butter)}
+.bal{top:219px;height:109px;background:var(--peach)}
+.sec{display:flex;align-items:center;gap:4px;height:13px;font-size:9px;color:var(--ink4)}
+.sec .bar{width:3px;height:10px;background:var(--accent);flex:none}
+.sec .cnt{margin-left:auto}
+.td{display:flex;align-items:center;height:40px;font-size:11px;border-bottom:1px solid rgba(120,105,80,.14)}
+.td:last-child{border-bottom:none}
+.td .cb{font-size:9px;color:var(--ink4);flex:none;width:11px}
+.td .tn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td .due{flex:none;font-size:9px;color:var(--ink4);padding-left:8px;white-space:nowrap}
+.td .due.urgent{color:var(--accent)}
+.td:nth-child(n+2) .tn{}
+#todoList .td{border-bottom:1px solid rgba(120,105,80,.14)}
+#todoList .td:first-child{border-top:none}
+.bal .k{font-size:9px;color:var(--ink4)}
+.bal .v{font-size:19px;color:var(--accent);margin-top:2px;white-space:nowrap}
+.bal .sub{position:absolute;left:11px;right:11px;bottom:11px;display:flex;justify-content:space-between;font-size:9px;color:var(--ink4)}
+
+/* 右页 */
+.sec2{position:absolute;left:276px;top:16px;width:412px;height:13px}
+.cal{position:absolute;left:276px;top:32px;width:412px;height:296px}
+.hrow{position:absolute;left:30px;top:4px;width:382px;height:14px}
+.dh{position:absolute;width:54px;text-align:center;font-size:9px;line-height:13px}
+.plot{position:absolute;left:30px;top:20px;width:382px;height:276px;overflow:hidden;
+      background-image:
+        repeating-linear-gradient(to bottom, rgba(90,80,66,.20) 0 1px, transparent 1px 23px),
+        repeating-linear-gradient(to bottom, rgba(90,80,66,.09) 0 1px, transparent 1px 11.5px)}
+.dcol{position:absolute;top:0;height:276px;width:54px;border-left:1px solid rgba(90,80,66,.13)}
+.hlab{position:absolute;left:0;width:26px;text-align:right;font-size:7px;color:var(--ink4);line-height:1}
+.ev{position:absolute;border-radius:4px;padding:2px 3px 2px 5px;overflow:hidden;
+    background:rgba(225,236,227,.96);border-left:2px solid #7fa892}
+.ev .t{display:block;font-size:7px;color:var(--ink4);line-height:8px;height:8px}
+.ev .n{display:block;font-size:9px;color:var(--ink2);line-height:10.4px;margin-top:1px;word-break:break-all}
+.ev.now{background:rgba(248,220,76,.9);border-left-color:var(--accent)}
+.ev.now .n{color:var(--ink)}
+.nowline{position:absolute;left:26px;width:356px;height:1.5px;background:var(--accent);z-index:5}
+.nowline::before{content:"";position:absolute;left:-3.5px;top:-2.6px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* 装订 */
+.bind{position:absolute;left:0;top:0;pointer-events:none}
+
+/* 状态提示 */
+#hint{position:absolute;left:16px;top:16px;padding:6px 10px;border-radius:8px;
+      background:rgba(42,36,32,.86);color:#fff;font-size:11px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="w">
+    <div class="page pageL"></div>
+    <div class="page pageR"></div>
+    <div class="rule ruleL"></div>
+    <div class="rule ruleR"></div>
+
+    <!-- 左页：待办 -->
+    <div class="card todo">
+      <div class="sec"><span class="bar"></span><span>待办</span><span class="cnt" id="todoCnt">0 件</span></div>
+      <div id="todoList" style="margin-top:0"></div>
+    </div>
+
+    <!-- 左页：余额 -->
+    <div class="card bal">
+      <div class="k">可花剩</div>
+      <div class="v" id="balV">¥0</div>
+      <div class="sub"><span id="balMonth">本月 ¥0</span><span id="balToday">今日 ¥0</span></div>
+    </div>
+
+    <!-- 右页：课表 -->
+    <div class="sec2">
+      <div class="sec" style="width:100%"><span class="bar"></span><span>本周课表</span><span class="cnt" id="weekCnt">0 节</span></div>
+    </div>
+    <div class="cal">
+      <div class="hrow" id="hrow"></div>
+      <div id="hlab"></div>
+      <div class="plot" id="plot"></div>
+    </div>
+
+    <div id="holes"></div>
+  </div>
+</div>
+<div id="hint"></div>
+
+<script>
+(function () {
+  const W = 704, H = 344
+  const TL_X = 30, TL_TOP = 20          // 相对 .cal（.cal 在 276,32）
+  const COLW = 54, PXH = 23
+  const HOURS = 12                       // 08:00 - 20:00
+  const DOW = ["周一","周二","周三","周四","周五","周六","周日"]
+  const DEPTH = ["d0","d0","d1","d2","d3","d3","d3"]
+
+  const qs = new URLSearchParams(location.search)
+  const TOKEN = qs.get("token") || localStorage.getItem("youji-widget-token") || ""
+  if (TOKEN) localStorage.setItem("youji-widget-token", TOKEN)
+
+  const $ = (id) => document.getElementById(id)
+  const money = (n) => {
+    const v = Number(n || 0)
+    const s = v.toFixed(Math.abs(v % 1) < 0.005 ? 0 : 2)
+    const p = s.split(".")
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    return p.join(".")
+  }
+  const hm = (t) => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || "").trim())
+    return m ? Number(m[1]) + Number(m[2]) / 60 : null
+  }
+  function hint(msg) {
+    const el = $("hint")
+    if (!msg) { el.style.display = "none"; return }
+    el.textContent = msg
+    el.style.display = "block"
+  }
+
+  // ---- 装订：孔 + 环（SVG，和定稿 html 同一套画法）----
+  ;(function bind() {
+    const ys = [84, 154, 224, 294]
+    const LX = 229, RX = 262, R = 4.6, ARC = 26
+    let holes = "", rings = ""
+    ys.forEach(function (y) {
+      ;[LX, RX].forEach(function (cx) {
+        holes += '<g>' +
+          '<circle cx="' + cx + '" cy="' + y + '" r="' + (R + 1.0) + '" fill="#fdfcf8"/>' +
+          '<circle cx="' + cx + '" cy="' + y + '" r="' + (R + 1.0) + '" fill="none" stroke="#2a2420" stroke-opacity=".30" stroke-width=".55"/>' +
+          '<circle cx="' + cx + '" cy="' + y + '" r="' + R + '" fill="#a89f8e"/>' +
+          '<circle cx="' + (cx - 0.6) + '" cy="' + (y - 0.8) + '" r="' + (R - 1.0) + '" fill="#cfc7b7"/>' +
+          '<path d="M' + (cx - R + 0.5) + ' ' + (y + 1.5) + ' A ' + (R - 0.5) + ' ' + (R - 0.5) + ' 0 0 0 ' + (cx + R - 0.5) + ' ' + (y + 1.5) +
+            '" fill="none" stroke="#fdfcf8" stroke-width=".9" opacity=".9"/>' +
+          '<circle cx="' + cx + '" cy="' + y + '" r="' + R + '" fill="none" stroke="#2a2420" stroke-opacity=".35" stroke-width=".55"/>' +
+          '</g>'
+      })
+      const d = 'M' + LX + ' ' + y + ' C ' + LX + ' ' + (y - ARC) + ', ' + RX + ' ' + (y - ARC) + ', ' + RX + ' ' + y
+      rings += '<g>' +
+        '<path d="' + d + '" fill="none" stroke="#b7ae9d" stroke-width="3.2"/>' +
+        '<path d="' + d + '" fill="none" stroke="#2a2420" stroke-opacity=".45" stroke-width="1.12" transform="translate(.45 .55)"/>' +
+        '<path d="' + d + '" fill="none" stroke="#fdfcf8" stroke-opacity=".95" stroke-width=".96" transform="translate(-.35 -.45)"/>' +
+        '</g>'
+    })
+    const svg = '<svg class="bind" width="704" height="344" viewBox="0 0 704 344" xmlns="http://www.w3.org/2000/svg">' +
+      '<g>' + holes + '</g><g>' + rings + '</g></svg>'
+    document.querySelector('.w').insertAdjacentHTML('beforeend', svg)
+  })()
+
+  // ---- 固定部分：日名 + 小时刻度 + 竖线 ----
+  ;(function skeleton() {
+    let h = ""
+    DOW.forEach((d, i) => { h += `<div class="dh" style="left:${i * COLW}px">${d}</div>` })
+    $("hrow").innerHTML = h
+
+    let p = ""
+    for (let i = 1; i < 7; i++) p += `<div class="dcol" style="left:${i * COLW}px"></div>`
+    $("plot").innerHTML = p + `<div class="nowline" id="nowline" style="display:none"></div>`
+
+    // 小时标签放在 plot 外面（plot 有 overflow:hidden，放里面会被裁掉）
+    let lab = ""
+    for (let k = 0; k <= HOURS; k++) {
+      const y = 20 + k * PXH
+      const top = k === HOURS ? y - 10.4 : y - 4.2
+      lab += `<div class="hlab" style="top:${top}px">${String(8 + k).padStart(2, "0")}:00</div>`
+    }
+    $("hlab").innerHTML = lab
+  })()
+
+  // ---- 渲染 ----
+  function render(d) {
+    // 待办
+    const todos = d.todos || []
+    const total = d.todoTotal != null ? d.todoTotal : todos.length
+    $("todoCnt").textContent = total + " 件"
+    if (todos.length === 0) {
+      $("todoList").innerHTML = `<div class="td"><span class="cb">○</span><span class="tn" style="color:var(--ink4)">今天没事</span></div>`
+    } else {
+      $("todoList").innerHTML = todos.slice(0, 4).map((t) => {
+        const urgent = /逾期|今天/.test(t.dueLabel || "")
+        return `<div class="td"><span class="cb">○</span>` +
+          `<span class="tn">${esc(t.title || "")}</span>` +
+          (t.dueLabel ? `<span class="due${urgent ? " urgent" : ""}">${esc(t.dueLabel)}</span>` : "") +
+          `</div>`
+      }).join("")
+    }
+
+    // 余额
+    const m = d.money || {}
+    $("balV").textContent = "¥" + money(m.left)
+    $("balMonth").textContent = "本月 ¥" + money(m.monthSpent)
+    $("balToday").textContent = "今日 ¥" + money(m.todaySpent)
+
+    // 课表
+    $("weekCnt").textContent = (d.weekTotal || 0) + " 节"
+    const todayIdx = DOW.indexOf(d.weekday || "")
+    ;[...$("hrow").children].forEach((el, i) => {
+      el.style.color = i === todayIdx ? "var(--ink)" : `var(--${DEPTH[i]})`
+    })
+
+    let ev = ""
+    ;(d.grid || []).forEach((c) => {
+      const dow = Number(c.dow || 0)
+      const s = hm(c.start), e = hm(c.end)
+      if (dow < 1 || dow > 7 || s == null || e == null || s < 8 || s >= 20) return
+      const left = (dow - 1) * COLW + 2
+      const top = (s - 8) * PXH
+      const hgt = Math.max(32, (e - s) * PXH - 2)
+      ev += `<div class="ev${c.now ? " now" : ""}" style="left:${left}px;top:${top}px;width:49px;height:${hgt}px">` +
+            `<span class="t">${esc(c.start)}</span><span class="n">${esc(c.name || "")}</span></div>`
+    })
+    $("plot").innerHTML = $("plot").innerHTML.replace(/<div class="ev[\s\S]*?<\/div>(?=<div class="nowline")/g, "")
+    $("plot").insertAdjacentHTML("afterbegin", ev)
+
+    // 当前时间线
+    const nl = $("nowline")
+    const now = hm(d.nowTime)
+    if (now != null && now >= 8 && now <= 20) {
+      nl.style.display = "block"
+      nl.style.top = ((now - 8) * PXH) + "px"
+    } else {
+      nl.style.display = "none"
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
+  }
+
+  // ---- 自适应缩放 ----
+  function fit() {
+    const s = Math.min(window.innerWidth / W, window.innerHeight / H)
+    $("stage").style.transform = `scale(${s})`
+  }
+  window.addEventListener("resize", fit)
+  fit()
+
+  // ---- 拉数据 ----
+  let last = null
+  async function tick() {
+    if (!TOKEN) { hint("缺 token：地址后面加 ?token=…"); return }
+    try {
+      const r = await fetch("/api/widget?token=" + encodeURIComponent(TOKEN), { cache: "no-store" })
+      if (!r.ok) { hint("令牌失效（" + r.status + "）"); return }
+      const d = await r.json()
+      if (!d || d.ok === false) { hint("接口返回异常"); return }
+      last = d
+      hint("")
+      render(d)
+    } catch (e) {
+      hint(last ? "" : "连不上友记服务")
+      if (!last) return
+    }
+  }
+  tick()
+  setInterval(tick, 20000)
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* ============================================================================
+   手绘 / 撕纸痕迹层
+   参考 looseleaf 的思路：不画完美直线，边角歪一点、纸边撕一点。
+   这里全部用 CSS + 内联 SVG，不引第三方库，也不改布局。
+   ========================================================================== */
+
+:root {
+  /* 手绘框：四角半径各不相同，像随手圈出来的 */
+  --rough-card: 17px 13px 19px 12px / 12px 18px 11px 17px;
+  --rough-field: 10px 8px 11px 7px / 7px 11px 8px 10px;
+  --rough-sheet: 22px 18px 24px 16px / 16px 23px 15px 21px;
+}
+
+/* ---------------------------------------------------------------- 纸张上下撕边 */
+.page,
+.set-page {
+  border-width: 9px 0;
+  border-style: solid;
+  border-color: transparent;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='24' viewBox='0 0 96 24'%3E%3Cpath d='M0 12 L0 3.4 L7 6.6 L13 2.1 L21 5.9 L27 1.5 L35 5.2 L44 2.3 L51 7.1 L59 3.0 L67 5.6 L74 1.8 L83 5.4 L90 2.6 L96 4.6 L96 12 Z' fill='%23f8f5ee'/%3E%3Cpath d='M0 12 L0 3.0 L7 6.2 L13 1.7 L21 5.5 L27 1.1 L35 4.8 L44 1.9 L51 6.7 L59 2.6 L67 5.2 L74 1.4 L83 5.0 L90 2.2 L96 4.2' fill='none' stroke='%239c9386' stroke-opacity='0.5' stroke-width='0.9'/%3E%3Cpath d='M0 12 L0 20.6 L7 17.4 L13 21.9 L21 18.1 L27 22.5 L35 18.8 L44 21.7 L51 16.9 L59 21.0 L67 18.4 L74 22.2 L83 18.6 L90 21.4 L96 19.4 L96 12 Z' fill='%23f8f5ee'/%3E%3Cpath d='M0 12 L0 21.0 L7 17.8 L13 22.3 L21 18.5 L27 22.9 L35 19.2 L44 22.1 L51 17.3 L59 21.4 L67 18.8 L74 22.6 L83 19.0 L90 21.8 L96 19.8' fill='none' stroke='%239c9386' stroke-opacity='0.5' stroke-width='0.9'/%3E%3C/svg%3E");
+  border-image-slice: 12 0;
+  border-image-width: 9px 0;
+  border-image-repeat: repeat;
+  background-clip: padding-box;
+  /* 撕边换掉了上下边框，左右两条细线用内阴影补回来 */
+  box-shadow:
+    inset 1px 0 rgba(156, 147, 134, 0.8),
+    inset -1px 0 rgba(156, 147, 134, 0.8),
+    4px 5px 0 rgba(46, 40, 33, 0.10),
+    0 22px 45px rgba(46, 40, 33, 0.10);
+}
+
+/* ---------------------------------------------------------------- 手绘框 */
+.sec,
+.account-card .account-row,
+.tt-setup,
+.set-card,
+.exp-dash,
+.exp-summary,
+.receipt,
+.shredder,
+.todo-card,
+.notecard {
+  border-radius: var(--rough-card);
+}
+
+.drawer,
+.numpad,
+.datepad,
+.pad-sheet {
+  border-radius: var(--rough-sheet) var(--rough-sheet) 14px 14px;
+}
+
+input,
+textarea,
+select,
+.btn,
+.chip,
+.paper-select,
+.pad-field,
+.numpad-key,
+.datepad-day,
+.pad-sheet-opt,
+.mobile-nav button,
+.account-input-wrap {
+  border-radius: var(--rough-field);
+}
+
+.btn,
+.btn.primary {
+  border-radius: 11px 8px 12px 9px / 9px 12px 8px 11px;
+}
+
+/* 按钮/卡片按下时歪一点，像被手指按住 */
+.btn:active,
+.chip:active,
+.account-row:active {
+  transform: translateY(1px) rotate(-0.25deg);
+}
+
+/* ---------------------------------------------------------------- 胶带撕口 */
+.page::before,
+.set-page::before,
+.tt-tape,
+.tape {
+  clip-path: polygon(
+    0% 14%, 5% 4%, 13% 10%, 22% 2%, 33% 9%, 45% 3%, 56% 11%, 67% 4%,
+    78% 10%, 88% 3%, 96% 9%, 100% 15%, 100% 86%, 94% 96%, 85% 89%,
+    74% 98%, 63% 90%, 52% 97%, 41% 89%, 30% 96%, 19% 88%, 9% 96%, 0% 88%
+  );
+}
+
+/* ---------------------------------------------------------------- 手绘分隔线 */
+.exp-day-head,
+.tt-hd,
+.set-row + .set-row,
+.drawer-opt + .drawer-opt {
+  border-bottom-style: dashed;
+  border-bottom-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+/* 小标题下面那条线：改成「缝上去的线」——一针一针斜着穿过去 */
+.sec-hd {
+  border-bottom: 0;
+  padding-bottom: 9px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='9' viewBox='0 0 24 9'%3E%3Cg fill='none' stroke='%232a2420' stroke-width='1.65' stroke-linecap='round' stroke-opacity='0.8'%3E%3Cpath d='M2.2 6.1 L8.2 5.2'/%3E%3Cpath d='M14.2 6.1 L20.2 5.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: auto 9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .chip:active,
+  .account-row:active {
+    transform: none;
+  }
+}

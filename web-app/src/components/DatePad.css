@@ -1,0 +1,241 @@
+.datepad-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.28);
+  animation: datepad-fade 0.18s ease;
+}
+
+.datepad {
+  width: 100%;
+  max-width: 540px;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1.4px solid var(--ink);
+  border-radius: 20px 20px 0 0;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(96, 81, 62, 0.1) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  box-shadow: 0 -14px 34px rgba(42, 36, 32, 0.18);
+  animation: datepad-rise 0.24s cubic-bezier(0.22, 1.16, 0.36, 1);
+}
+
+.datepad-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.datepad-hd-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.datepad-close,
+.datepad-clear {
+  padding: 4px 10px;
+  border: 1px dashed var(--paper-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.datepad-quick {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.datepad-quick button {
+  flex: 1 1 0;
+  padding: 8px 0;
+  border: 1.2px solid color-mix(in srgb, var(--ink-3) 42%, transparent);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.datepad-quick button.on {
+  border-color: var(--ink);
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.datepad-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 6px;
+  border-bottom: 1.3px solid var(--ink);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.datepad-nav {
+  width: 30px;
+  height: 26px;
+  border: 1px solid var(--line-solid);
+  border-radius: 8px;
+  background: var(--paper-field);
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.datepad-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 6px 0 2px;
+  color: var(--ink-4);
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.datepad-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.datepad-blank {
+  display: block;
+}
+
+.datepad-day {
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 9px 7px 10px 8px / 8px 10px 7px 9px;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.datepad-day:active {
+  background: var(--paper-deep);
+}
+
+.datepad-day.is-today {
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  color: var(--primary-deep);
+}
+
+.datepad-day.is-sel {
+  border-color: var(--ink);
+  background: var(--marker);
+  color: var(--ink);
+  box-shadow: 1px 1px 0 rgba(42, 36, 32, 0.2);
+}
+
+.datepad-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--paper-edge);
+}
+
+.datepad-time em {
+  color: var(--ink-3);
+  font-style: normal;
+}
+
+.datepad-stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1.2px solid var(--line-solid);
+  border-radius: 10px;
+  background: var(--paper-field);
+}
+
+.datepad-stepper button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.datepad-stepper button:active {
+  background: var(--paper-deep);
+}
+
+.datepad-stepper span {
+  min-width: 26px;
+  color: var(--ink);
+  font-size: 16px;
+  text-align: center;
+}
+
+.datepad-time-quick {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+.datepad-time-quick button {
+  padding: 5px 9px;
+  border: 1px dashed var(--paper-edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.datepad-done {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1.3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(42, 36, 32, 0.24);
+}
+
+@keyframes datepad-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes datepad-rise {
+  from { transform: translateY(28px); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datepad,
+  .datepad-mask {
+    animation: none;
+  }
+}

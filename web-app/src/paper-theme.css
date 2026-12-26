@@ -1,0 +1,462 @@
+/*
+ * Light kraft-paper theme.
+ * The palette and the grain live here, after page/component styles, so every
+ * page shares the same paper surface without duplicating textures per page.
+ */
+:root {
+  /* Looseleaf light palette (kevintngo.github.io/looseleaf/#/foundations/color) */
+  --ink: #2a2420;
+  --ink-2: #4a423b;
+  --ink-3: #5a554e;
+  --accent: #2c4f9e;
+  --danger: #c2412d;
+  --line: rgba(58, 44, 30, 0.14);
+  --line-solid: #8e887f;
+  --card: #fbf6e9;
+  --bg: #a8c8bb;
+  --paper-light: #fbf8f1;
+  --paper-field: #fffdf6;
+  --paper-deep: #ece6da;
+  --paper-edge: #9c9386;
+  --paper-shadow: 0 1px 2px rgba(58, 44, 30, 0.06), 0 8px 22px rgba(58, 44, 30, 0.045);
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.24 0 0 0 0 0.19 0 0 0 0 0.14 0 0 0 0.62 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.26'/%3E%3C/svg%3E");
+}
+
+html {
+  background: var(--bg);
+  overscroll-behavior-x: none;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior-x: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background-image:
+    var(--paper-grain),
+    repeating-linear-gradient(93deg, rgba(109, 82, 47, 0.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(5deg, rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 7px),
+    radial-gradient(ellipse at 50% 0%, transparent 58%, rgba(88, 62, 33, 0.1));
+  background-size: 190px 190px, auto, auto, auto;
+  mix-blend-mode: multiply;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Paper cards and panels. */
+.hero,
+.mini,
+.set-card,
+.cat-item,
+.exp-group,
+.tt-setup,
+.tt-scroll,
+.tt-periods,
+.drawer,
+.todo-card,
+.login {
+  background-color: var(--card);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 65%);
+  border: 1px solid var(--paper-edge);
+  box-shadow: var(--paper-shadow);
+}
+
+.mini {
+  background-color: var(--paper-light);
+}
+
+.login {
+  margin: 14vh auto;
+  padding: 24px 22px 22px;
+  border-radius: 20px;
+}
+
+.drawer {
+  border-bottom: 0;
+  box-shadow: 0 -14px 44px rgba(53, 38, 20, 0.18);
+}
+
+.sec {
+  background-color: var(--paper-light);
+  border: 1px solid rgba(120, 92, 56, 0.12);
+}
+
+/* Warm typography for the few colours index.css hardcodes. */
+.meta,
+.hint,
+.me,
+.cr .h,
+.cr .l,
+.sec-hd .meta,
+.empty .e1,
+.empty .e2,
+.composer-hint,
+.login-sub,
+.week-meta,
+.week-none,
+.week-day span,
+.week-course .tm,
+.week-course .loc,
+.done-row .me,
+.sec .f > span,
+.todo-card .m {
+  color: var(--ink-3);
+}
+
+.hero-hd,
+.mini .k,
+.next .k,
+.next .m,
+.sec-hd span:first-child,
+.hero-sub,
+.hero-num small {
+  color: var(--ink-2);
+}
+
+.hero-num small,
+.ti.done {
+  color: var(--ink-3);
+}
+
+.tt-dirty,
+.cat-dirty,
+.set-dirty {
+  color: #a4502a;
+}
+
+.login-err,
+.set-error,
+.sub-del,
+.cat-del {
+  color: var(--danger);
+}
+
+.exp-row .a.income {
+  color: #3b7a4b;
+}
+
+/* Buttons and links. */
+.btn {
+  background-color: var(--paper-light);
+  border-color: var(--paper-edge);
+  color: var(--ink);
+}
+
+.btn:hover {
+  background-color: #ece6da;
+}
+
+.btn.primary,
+.login button,
+.drawer-btns button.primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fbf8f1;
+}
+
+.btn.primary:hover,
+.drawer-btns button.primary:hover {
+  background-color: #1f3b7a;
+}
+
+.back,
+.link,
+.home-actions .lk,
+.home-more,
+.edit-clear,
+.cat-add {
+  color: var(--accent);
+}
+
+/* Paper fields; select arrows stay intact. */
+.composer-line input,
+.login input,
+.tt-setup input,
+.tt-period input,
+.cat-body input,
+.sf input,
+.set-ics input,
+.sec input {
+  background-color: var(--paper-field);
+  border-color: var(--paper-edge);
+  color: var(--ink);
+  box-shadow: inset 0 1px 2px rgba(94, 69, 38, 0.035);
+}
+
+.exp-tools select,
+.sec select {
+  background-color: var(--paper-field);
+  border-color: var(--paper-edge);
+  color: var(--ink);
+}
+
+.composer-line input:focus,
+.login input:focus,
+.tt-setup input:focus,
+.tt-period input:focus,
+.cat-body input:focus,
+.sf input:focus,
+.set-ics input:focus,
+.sec input:focus,
+.sec select:focus,
+.exp-tools select:focus {
+  border-color: var(--accent);
+}
+
+/* Switch, tabs and small surfaces. */
+.sw i {
+  background: #ece6da;
+}
+
+.sw i::after {
+  background: var(--paper-light);
+  box-shadow: 0 1px 3px rgba(77, 55, 28, 0.22);
+}
+
+.sw input:checked + i {
+  background: var(--accent);
+}
+
+.bar {
+  background: #ece6da;
+}
+
+.bar i {
+  background: var(--accent);
+}
+
+.composer-tabs,
+.seg-tabs {
+  background: var(--paper-deep);
+  border: 1px solid rgba(120, 92, 56, 0.1);
+}
+
+.composer-tabs button.on,
+.seg.on {
+  background-color: var(--paper-light);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(77, 55, 28, 0.09);
+}
+
+.seg {
+  color: var(--ink-2);
+}
+
+.seg.on em {
+  color: var(--accent);
+}
+
+/* Lines in index.css that were cool black. */
+.li,
+.sw-row + .sw-row,
+.home-todo-list .li:last-child,
+.hr {
+  border-color: var(--line);
+}
+
+.hr {
+  background: var(--line);
+}
+
+.li,
+.home-todo-list .li:last-child {
+  border-bottom-color: var(--line);
+}
+
+.cb {
+  border-color: #b7a88f;
+}
+
+.cb:hover {
+  border-color: var(--accent);
+  background: rgba(44, 79, 158, 0.09);
+}
+
+/* Home rows are solid paper; the fixed grain layer above gives them texture. */
+.home-swipe .swipe-row__clip,
+.home-swipe .swipe-row__surface {
+  background-color: var(--bg);
+}
+
+.home-swipe .swipe-row__surface .li {
+  border-bottom-color: var(--line);
+}
+
+/* Expenses. */
+.exp-row {
+  transition: background-color 0.15s;
+}
+
+.exp-row:hover {
+  background-color: rgba(98, 72, 40, 0.045);
+}
+
+.exp-row:active {
+  background-color: rgba(98, 72, 40, 0.07);
+}
+
+.exp-row:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(44, 79, 158, 0.38);
+}
+
+/* Timetable: the card holds the grain; table cells stay transparent. */
+.tt-scroll {
+  border-color: var(--paper-edge);
+}
+
+table.tt th,
+table.tt td {
+  border-color: var(--line);
+}
+
+table.tt th,
+table.tt td.tt-cell,
+table.tt td.course-cell {
+  background-color: transparent;
+}
+
+table.tt th:first-child,
+table.tt td.pd {
+  background-color: var(--paper-light);
+}
+
+table.tt td.pd time,
+table.tt td.tt-cell::after {
+  color: var(--ink-3);
+}
+
+table.tt td.tt-cell:hover {
+  background-color: rgba(44, 79, 158, 0.08);
+}
+
+.course {
+  background-color: #ecedf2;
+  border-color: #d3d8c1;
+  color: var(--ink);
+}
+
+.course:hover {
+  background-color: #e4e6ec;
+}
+
+/* Categories. */
+.cat-add-main {
+  border-color: #cfbea3;
+  color: var(--accent);
+}
+
+.cat-add-main:hover {
+  background-color: rgba(44, 79, 158, 0.08);
+}
+
+.cat-body input,
+.cat-body .cf > span {
+  color: var(--ink);
+}
+
+.cat-body .cf > span {
+  color: var(--ink-2);
+}
+
+/* Settings. */
+.set-ics input {
+  color: var(--ink-2);
+}
+
+/* Drawer internals. */
+.drawer-handle {
+  background: #d6c5aa;
+}
+
+.sec .f > span {
+  color: var(--ink-3);
+}
+
+.sec input,
+.sec select {
+  color: var(--ink);
+}
+
+.drawer-btns button {
+  background-color: var(--paper-light);
+  border-color: var(--paper-edge);
+  color: var(--ink);
+}
+
+.drawer-btns button:not(.primary):not(.hold-button):hover {
+  background-color: #f4ead8;
+}
+
+.drawer-btns button.primary:hover {
+  background-color: #1f3b7a;
+}
+
+.drawer-btns .hold-button {
+  background-color: var(--paper-light);
+  border-color: #d9b8ae;
+  color: var(--danger);
+}
+
+.drawer-btns .hold-button:not(:disabled):hover {
+  background-color: #fbf0ea;
+}
+
+.drawer-btns .hold-button:disabled {
+  opacity: 0.55;
+}
+
+.drawer-btns button.danger {
+  color: var(--danger);
+  border-color: #d9b8ae;
+}
+
+.drawer-mask {
+  background: rgba(46, 34, 20, 0.38);
+}
+
+/* Shredder becomes a paper machine. */
+.shredder__scroll button {
+  background-color: var(--paper-light);
+  border-color: var(--paper-edge);
+  color: var(--ink-2);
+  box-shadow: 0 2px 6px rgba(77, 55, 28, 0.09);
+}
+
+.shredder__list {
+  scrollbar-color: rgba(101, 78, 48, 0.22) transparent;
+}
+
+.shredder__list::-webkit-scrollbar-thumb {
+  background: rgba(101, 78, 48, 0.22);
+}
+
+.shredder__list:focus-visible,
+.shredder__scroll button:focus-visible {
+  outline-color: var(--accent);
+}
+
+.todo-card .m {
+  color: var(--ink-3);
+}
+
+/* Toast and selection. */
+.toast {
+  background: #3a2f22;
+  color: #f7eddc;
+  box-shadow: 0 6px 20px rgba(48, 34, 18, 0.24);
+}
+
+::selection {
+  background: rgba(44, 79, 158, 0.22);
+}

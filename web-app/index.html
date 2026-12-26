@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#A8C8BB" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="课表、待办、记账、预算，还有友记小助。" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="友记" />
+    <title>友记 · 生活助理</title>
+    <style>
+      html, body { margin: 0; background: #a8c8bb; }
+      .boot {
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 24px;
+        color: #2a2420;
+        font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        text-align: center;
+      }
+      .boot p { margin: 0; font-size: 14px; line-height: 1.7; }
+      .boot button {
+        padding: 10px 22px;
+        border: 1.5px solid #2a2420;
+        border-radius: 10px;
+        background: #df6b3c;
+        color: #fbf8f1;
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .boot small { color: #5a554e; font-size: 12px; }
+      #boot-error { display: none; }
+      #boot-error.show { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- React 挂载后会替换掉这里；如果脚本加载失败，至少不是白屏。 -->
+      <div class="boot" id="boot-fallback">
+        <p>友记正在打开…</p>
+        <small>如果一直停在这里，点下面按钮重新载入。</small>
+        <button type="button" id="boot-retry">重新载入</button>
+        <div id="boot-error"><p>界面没有加载成功。</p></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var retry = document.getElementById('boot-retry')
+        var error = document.getElementById('boot-error')
+
+        function hardReload() {
+          var done = function () { location.reload() }
+          try {
+            if (window.caches && caches.keys) {
+              caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k) }))
+              }).then(function () {
+                if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                  return navigator.serviceWorker.getRegistrations()
+                }
+              }).then(function (regs) {
+                if (regs) regs.forEach(function (r) { r.unregister() })
+                done()
+              }).catch(done)
+              return
+            }
+          } catch (e) { /* 忽略，直接重载 */ }
+          done()
+        }
+
+        retry.addEventListener('click', hardReload)
+
+        // 8 秒后仍然只有兜底内容，说明脚本没跑起来（常见于旧缓存指向已删除的文件）。
+        setTimeout(function () {
+          var fallback = document.getElementById('boot-fallback')
+          if (!fallback) return
+          error.className = 'show'
+          var tip = document.createElement('small')
+          tip.textContent = '通常是本地缓存过期，点上面「重新载入」即可修复。'
+          fallback.appendChild(tip)
+        }, 8000)
+
+        window.addEventListener('error', function (event) {
+          if (!document.getElementById('boot-fallback')) return
+          var target = event.target
+          if (target && target.tagName === 'SCRIPT') {
+            error.className = 'show'
+          }
+        }, true)
+      })()
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

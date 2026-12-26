@@ -1,0 +1,351 @@
+{
+  "/api/accounts": {
+    "body": {
+      "accounts": {
+        "$list": [
+          {
+            "as_of": "value",
+            "balance": "value",
+            "id": "value",
+            "kind": "value",
+            "limit": "value",
+            "name": "value"
+          }
+        ]
+      },
+      "total": "value"
+    },
+    "status": 200
+  },
+  "/api/auth/mode": {
+    "body": {
+      "allow_register": "value"
+    },
+    "status": 200
+  },
+  "/api/categories": {
+    "body": {
+      "expense": {
+        "$list": [
+          {
+            "name": "value",
+            "subs": {
+              "$list": [
+                "value"
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "subs": {
+              "$list": null
+            }
+          }
+        ]
+      },
+      "income": {
+        "$list": [
+          {
+            "name": "value",
+            "subs": {
+              "$list": [
+                "value"
+              ]
+            }
+          },
+          {
+            "name": "value",
+            "subs": {
+              "$list": null
+            }
+          }
+        ]
+      },
+      "version": "value"
+    },
+    "status": 200
+  },
+  "/api/dashboard": {
+    "body": {
+      "date": "value",
+      "doneToday": "value",
+      "money": {
+        "accounts": {
+          "$list": [
+            {
+              "balance": "value",
+              "name": "value"
+            }
+          ]
+        },
+        "assets": "value",
+        "available": "value",
+        "budget": "value",
+        "budgetSpent": "value",
+        "left": "value",
+        "monthSpent": "value",
+        "spentRatio": "value",
+        "todaySpent": "value"
+      },
+      "next": {
+        "checked": "value",
+        "countdown": "value",
+        "due": "value",
+        "id": "value",
+        "title": "value"
+      },
+      "plan": "value",
+      "planExpires": "value",
+      "schedule": {
+        "$list": null
+      },
+      "scheduleTomorrow": {
+        "$list": null
+      },
+      "todayCount": "value",
+      "todos": {
+        "$list": [
+          {
+            "checked": "value",
+            "due": "value",
+            "id": "value",
+            "title": "value"
+          }
+        ]
+      },
+      "totalWeeks": "value",
+      "week": "value",
+      "weekSchedule": {
+        "$list": [
+          {
+            "courses": {
+              "$list": [
+                {
+                  "end": "value",
+                  "location": "value",
+                  "name": "value",
+                  "start": "value",
+                  "teacher": "value"
+                }
+              ]
+            },
+            "date": "value",
+            "day": "value"
+          },
+          {
+            "courses": {
+              "$list": null
+            },
+            "date": "value",
+            "day": "value"
+          }
+        ]
+      }
+    },
+    "status": 200
+  },
+  "/api/expenses": {
+    "body": {
+      "$list": [
+        {
+          "account": "value",
+          "amount": "value",
+          "book": "value",
+          "category": "value",
+          "created_at": "value",
+          "date": "value",
+          "exclude_budget": "value",
+          "exclude_stats": "value",
+          "id": "value",
+          "note": "value",
+          "payee": "value",
+          "reimburse": "value",
+          "reimburse_done": "value",
+          "subcategory": "value",
+          "type": "value",
+          "user_id": "value"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "/api/me": {
+    "body": {
+      "avatar": "value",
+      "createdAt": "value",
+      "email": "value",
+      "id": "value",
+      "name": "value"
+    },
+    "status": 200
+  },
+  "/api/push/last": {
+    "body": {
+      "message": {
+        "created_at": "value",
+        "day": "value",
+        "detail": {
+          "advice": {
+            "$list": [
+              "value"
+            ]
+          },
+          "city": "value",
+          "courses": {
+            "$list": null
+          },
+          "date": "value",
+          "kind": "value",
+          "long_text": "value",
+          "money": {
+            "accounts": {
+              "$list": [
+                {
+                  "balance": "value",
+                  "name": "value"
+                }
+              ]
+            },
+            "assets": "value",
+            "available": "value",
+            "budget": "value",
+            "budgetSpent": "value",
+            "left": "value",
+            "monthSpent": "value",
+            "spentRatio": "value",
+            "todaySpent": "value"
+          },
+          "showCourses": "value",
+          "todos": {
+            "$list": [
+              {
+                "due": "value",
+                "title": "value"
+              }
+            ]
+          },
+          "weather": {
+            "code": "value",
+            "pop": "value",
+            "text": "value",
+            "tmax": "value",
+            "tmin": "value"
+          },
+          "week": "value",
+          "weekday": "value"
+        },
+        "kind": "value",
+        "short": "value",
+        "title": "value"
+      },
+      "ok": "value"
+    },
+    "status": 200
+  },
+  "/api/push/vapid": {
+    "body": {
+      "devices": "value",
+      "key": "value"
+    },
+    "status": 200
+  },
+  "/api/settings": {
+    "body": {
+      "brief_at": "value",
+      "city": "value",
+      "class_advance": "value",
+      "email_to": "value",
+      "monthly_budget": "value",
+      "preview_at": "value",
+      "push_enabled": "value"
+    },
+    "status": 200
+  },
+  "/api/subscription": {
+    "body": {
+      "expires_at": "value",
+      "plan": "value",
+      "user_id": "value"
+    },
+    "status": 200
+  },
+  "/api/timetable": {
+    "body": {
+      "courses": {
+        "$list": [
+          {
+            "day": "value",
+            "location": "value",
+            "name": "value",
+            "periods": {
+              "$list": [
+                "value"
+              ]
+            },
+            "teacher": "value",
+            "weeks": {
+              "$list": [
+                "value"
+              ]
+            }
+          }
+        ]
+      },
+      "periods": {
+        "1": {
+          "end": "value",
+          "start": "value"
+        },
+        "2": {
+          "end": "value",
+          "start": "value"
+        },
+        "3": {
+          "end": "value",
+          "start": "value"
+        },
+        "4": {
+          "end": "value",
+          "start": "value"
+        },
+        "5": {
+          "end": "value",
+          "start": "value"
+        },
+        "6": {
+          "end": "value",
+          "start": "value"
+        },
+        "7": {
+          "end": "value",
+          "start": "value"
+        },
+        "8": {
+          "end": "value",
+          "start": "value"
+        }
+      },
+      "totalWeeks": "value",
+      "week1Monday": "value"
+    },
+    "status": 200
+  },
+  "/api/todos": {
+    "body": {
+      "$list": [
+        {
+          "advance_minutes": "value",
+          "created_at": "value",
+          "done": "value",
+          "done_at": "value",
+          "due": "value",
+          "id": "value",
+          "repeat": "value",
+          "title": "value",
+          "user_id": "value"
+        }
+      ]
+    },
+    "status": 200
+  }
+}
