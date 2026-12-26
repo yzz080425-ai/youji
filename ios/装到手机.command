@@ -34,4 +34,4 @@ xcrun devicectl device process launch --device "$DEVICE" "$BUNDLE" 2>&1 | tail -
 
 echo
 echo "✓ 完成。第一次装如果启动失败，去手机上信任一下证书："
-echo "  设置 → 通用 → VPN与设备管理 → Apple Development: 8619883735067 → 信任"
+echo "  设置 → 通用 → VPN与设备管理 → Apple Development: <你的开发者名称> → 信任"
