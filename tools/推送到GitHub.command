@@ -68,7 +68,7 @@ if git push -u origin main; then
   echo
   echo "接下来："
   echo "  1. 浏览器打开上面的地址，确认 README 和三张截图正常显示"
-  echo "  2. 在仓库搜索框搜 2968728122，应该搜不到"
+  echo "  2. 在仓库搜索框搜你的手机号，应该搜不到"
   echo "  3. 把地址填进报名表"
   echo
 else
